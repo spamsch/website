@@ -57,7 +57,7 @@ const en: HomeContent = {
   ogImageAlt: "Simon Pamies: I check your AI proposal before you sign.",
   headline: "I check your AI proposal before you sign.",
   clients: "Simon Pamies, AI advisor and cloud architect. 20+ years in software, hardware and data.",
-  referencesTitle: "Companies I work for, or have worked for",
+  referencesTitle: "Some companies I work for, or have worked for",
   references: [
     { name: "Mercedes-Benz", href: MERCEDES },
     { name: "SAP", href: SAILING },
@@ -193,7 +193,7 @@ const de: HomeContent = {
   ogImageAlt: "Simon Pamies: Ich prüfe Ihr KI-Angebot, bevor Sie unterschreiben.",
   headline: "Ich prüfe Ihr KI-Angebot, bevor Sie unterschreiben.",
   clients: "Simon Pamies, KI-Berater und Cloud-Architekt. Über 20 Jahre Software, Hardware und Daten.",
-  referencesTitle: "Unternehmen, für die ich arbeite oder gearbeitet habe",
+  referencesTitle: "Einige Unternehmen, für die ich arbeite oder gearbeitet habe",
   references: [
     { name: "Mercedes-Benz", href: MERCEDES_DE },
     { name: "SAP", href: SAILING },
