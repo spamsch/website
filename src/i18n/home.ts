@@ -126,11 +126,23 @@ const en: HomeContent = {
     },
     {
       title: "Your AI pilot has to work with real business data.",
-      text: "If your assistant quotes last year's price, I want to see which price list it found. I design where it gets its information and when a person has to approve.",
+      text: "If your assistant quotes last year's price, I want to see which price list it found. I design where it gets its information (RAG) and when a person has to approve.",
     },
     {
       title: "Your data has to stay in the building.",
-      text: "It can. In a medical practice I set up language models that run on a machine on site. We settle what may leave your company before anything is built.",
+      text: "Then the AI moves in with it. Local AI means open-weight models such as Qwen or Mistral, running on your own hardware. I have set this up in a medical practice.",
+    },
+    {
+      title: "Your systems run on AWS, Google Cloud or SAP BTP.",
+      text: "I connect AI to what you already have. The model can come from Amazon Bedrock or SAP's generative AI hub, for example, and it reaches your data through APIs and MCP.",
+    },
+    {
+      title: "One assistant can't do the whole job.",
+      text: "An agent swarm splits it up: one agent reads, one checks, one writes. I design these multi-agent systems, with limits on what each agent may do and a log of what it did.",
+    },
+    {
+      title: "You want to know how an attacker would get in.",
+      text: "I test systems and AI assistants with local models, including abliterated ones, whose built-in refusals have been removed. Only with your written permission.",
     },
   ],
   offerTitle: "Start with two hours. 240 euros flat, plus VAT.",
@@ -270,11 +282,23 @@ const de: HomeContent = {
     },
     {
       title: "Ihr KI-Pilot muss mit echten Geschäftsdaten zurechtkommen.",
-      text: "Wenn Ihr Assistent den Preis vom letzten Jahr nennt, will ich wissen, welche Preisliste er gefunden hat. Ich lege fest, woher er seine Informationen bekommt und wann ein Mensch zustimmen muss.",
+      text: "Wenn Ihr Assistent den Preis vom letzten Jahr nennt, will ich wissen, welche Preisliste er gefunden hat. Ich lege fest, woher er seine Informationen bekommt (RAG) und wann ein Mensch zustimmen muss.",
     },
     {
       title: "Ihre Daten müssen im Haus bleiben.",
-      text: "Das geht. In einer Arztpraxis habe ich Sprachmodelle eingerichtet, die auf einem Rechner vor Ort laufen. Was Ihr Unternehmen verlassen darf, klären wir, bevor etwas gebaut wird.",
+      text: "Dann zieht die KI zu Ihnen. Lokale KI heißt: Open-Weight-Modelle wie Qwen oder Mistral laufen auf Ihrer eigenen Hardware. In einer Arztpraxis habe ich das so eingerichtet.",
+    },
+    {
+      title: "Ihre Systeme laufen auf AWS, Google Cloud oder SAP BTP.",
+      text: "Ich binde KI an das an, was Sie schon haben. Das Modell kann zum Beispiel aus Amazon Bedrock oder dem Generative AI Hub von SAP kommen, an Ihre Daten gelangt es über APIs und MCP.",
+    },
+    {
+      title: "Ein Assistent allein schafft die Aufgabe nicht.",
+      text: "Ein Agentenschwarm teilt sie auf: Ein Agent liest, einer prüft, einer schreibt. Ich entwerfe solche Multi-Agenten-Systeme und lege fest, was jeder Agent darf und was protokolliert wird.",
+    },
+    {
+      title: "Sie wollen wissen, wie ein Angreifer hineinkäme.",
+      text: "Ich teste Systeme und KI-Assistenten mit lokalen Modellen, auch mit abliterierten, denen die eingebauten Verweigerungen entfernt wurden. Nur mit Ihrer schriftlichen Erlaubnis.",
     },
   ],
   offerTitle: "Fangen Sie mit zwei Stunden an. 240 Euro pauschal, zzgl. MwSt.",
