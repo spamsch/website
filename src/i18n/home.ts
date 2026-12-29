@@ -13,15 +13,18 @@ export type HomeContent = {
   clients: string;
   referencesTitle: string;
   references: { name: string; href?: string }[];
-  proofTitle: string;
   proof: Example[];
   intro: string;
-  approachTitle: string;
-  approach: string[];
+  whyTitle: string;
+  why: string;
+  whyLink: string;
+  stepsTitle: string;
+  steps: { title: string; text: string }[];
   helpTitle: string;
   help: Entry[];
   offerTitle: string;
   offerParts: { title: string; text: string }[];
+  offerAfter: string;
   offerCta: string;
   offerShort: string;
   offerSubject: string;
@@ -30,8 +33,6 @@ export type HomeContent = {
   work: Entry[];
   writingTitle: string;
   writing: Entry[];
-  aboutTitle: string;
-  about: string;
   contact: string;
 };
 
@@ -49,12 +50,11 @@ const OFFER_CHECK_DE = "/de/blog/ki-angebot-pruefen";
 const CLEAN_CORE = "/blog/sap-clean-core-reality-check";
 
 const en: HomeContent = {
-  metaTitle: "AI advice before you sign | Simon Pamies",
-  metaDescription:
-    "I check your AI proposal before you sign: two hours, 240 euros flat plus VAT, one page in writing. AI advisor and cloud architect in Gütersloh, Germany.",
+  metaTitle: "AI project reviews and implementation support | Simon Pamies",
+  metaDescription: "I review AI proposals and projects already under way. Two hours for 240 euros plus VAT. You get my recommendation on one page within two days.",
   ogImagePath: "/images/og.png",
   ogImageAlt: "Simon Pamies: I check your AI proposal before you sign.",
-  headline: "I check your AI proposal before you sign.",
+  headline: "I check your AI project. If it holds up, I stay until it runs.",
   clients: "Simon Pamies, AI advisor and cloud architect. 20+ years in software, hardware and data.",
   referencesTitle: "Some companies I work for, or have worked for",
   references: [
@@ -64,103 +64,122 @@ const en: HomeContent = {
     { name: "WTA Tour", href: TENNIS },
     { name: "Miele" },
   ],
-  proofTitle: "Four examples",
   proof: [
     {
-      title: "Support tickets",
-      result: "No AI needed",
-      text: "A vendor wanted to sort them with a language model. I read the tickets, and three fields and a dropdown did the job.",
-    },
-    {
       title: "A medical practice",
-      result: "1 minute instead of up to 10",
-      text: "That is what a doctor's letter takes on average now, including the check. The AI listens during the visit and writes the draft, on a machine in the practice.",
+      result: "1 minute per letter on average",
+      text: "A doctor reads every letter. That minute includes the review. The AI runs on a computer at the practice.",
     },
     {
       title: "Company knowledge",
       result: "100+ people get answers",
-      text: "The knowledge used to be scattered across different systems. Now AI searches it in one place.",
+      text: "You no longer have to know which system holds the answer before you ask.",
     },
     {
       title: "WTA Tour",
       href: TENNIS_AI,
       result: "Tomorrow's rankings, today",
-      text: "Early AI, years before ChatGPT: from schedule, points and form it worked out who could still reach the WTA Finals. That helped with planning. The official rankings stayed fixed rules.",
+      text: "Years before ChatGPT: the model took the remaining tournaments, the points still on offer and each player's form, and showed who could still reach the WTA Finals.",
+    },
+    {
+      title: "Support tickets",
+      result: "No AI needed",
+      text: "A vendor wanted to sort them with a language model. I read the tickets first. Three fields and a dropdown did the job.",
     },
   ],
-  intro:
-    "For companies where nobody has the time to check what a vendor promises. After two hours you know whether the AI is worth its price and what I would do first, even if that has no AI in it. No proposal yet? Bring your plan, a process or an idea. I advise you and help you along the way.",
-  approachTitle: "How I approach AI",
-  approach: [
-    "This works for a group with hundreds of applications and for a company with a handful. The first step is small enough to run, measure and stop if it doesn't pay.",
-    "Finance, shipping, laundry, tennis, cars: the businesses have little in common, and the questions keep coming back. Which system is right? Who is allowed to decide? What does a mistake cost? I look for the simplest thing that answers them, and I count the time people spend checking the result as part of the price.",
+  intro: "Before you spend money on AI, I want to know what work the AI is supposed to take off your hands. If the project is already under way, I look at who is doing that work today. I have seen enough of these projects to tell you whether it will work out that way.",
+  whyTitle: "Why me",
+  why: "I build AI systems, and I enjoy it. First I check whether software you already pay for can do the job just as well.",
+  whyLink: "See the projects",
+  stepsTitle: "How the review works",
+  steps: [
+    { title: "We arrange a time", text: "We meet by video. If you are in or near Gütersloh, I can come to your office." },
+    {
+      title: "What to bring",
+      text: "I sign a confidentiality agreement first. Bring the proposal or your plan. If work has already started, show me how far you have got. Either way, I need a few real examples, anonymised if you like.",
+    },
+    {
+      title: "Two hours",
+      text: "You show me how you handle one of those cases today. I ask what a mistake costs. At the end I tell you which way I lean.",
+    },
+    {
+      title: "You get one page",
+      text: "Within two days, with my recommendation and what I would do first.",
+    },
   ],
-  helpTitle: "Where I can help",
+  helpTitle: "What else I help with",
   help: [
     {
-      title: "A vendor wants to sell you AI.",
-      text: "I read the proposal, look at your actual data and compare it with simpler ways of doing the job. Then we define a test the vendor has to pass before you pay the full price.",
-    },
-    {
-      title: "Your AI pilot has to work with real business data.",
-      text: "If your assistant quotes last year's price, I want to see which price list it found. I define where it gets its information and when a person has to approve.",
+      title: "Testing with your own data",
+      text: "If your assistant quotes last year's price, I want to see which price list it found. We work out which price list applies and when someone needs to approve the price.",
     },
     {
       title: "Your data has to stay in the building.",
-      text: "Then the AI moves in with it. It can run on your own hardware, without sending anything to the cloud. I have set this up in a medical practice and others.",
+      text: "The AI can run on your own hardware without sending data to the cloud. I set it up that way for a medical practice.",
     },
     {
-      title: "The AI has to fit the systems you have.",
-      text: "That can be your ERP, SAP, or whatever you run on AWS or Google Cloud. I advise you on the connection and on what the AI may see and change.",
+      title: "What the AI can read and change",
+      text: "I advise on connecting AI to SAP and other ERP systems, and to applications on AWS or Google Cloud. We decide which data the AI can read and which it can also change.",
+    },
+    {
+      title: "IT architect or interim CTO",
+      text: "I founded two IT consultancies, led engineering teams of over 40 people and architected cloud products serving more than five million users.",
     },
   ],
-  offerTitle: "Start with two hours. 240 euros flat, plus VAT.",
+  offerTitle: "The offer",
   offerParts: [
-    { title: "You bring", text: "The vendor's proposal and a few real examples of the work. A process or an idea is fine too." },
-    { title: "We go through it", text: "You show me how the work gets done today. I ask what a mistake costs and who would notice it." },
-    { title: "You leave with", text: "A clear recommendation: sign, renegotiate, test smaller or leave it. Within two days you also get it in writing, on one page you can pass on." },
-    { title: "Where we meet", text: "By video, or at your office if you are in the Gütersloh area." },
-    { title: "Your data", text: "I sign a confidentiality agreement first. Anonymised examples are enough." },
-    { title: "What comes after", text: "Nothing, if you don't want it to. If you want me to stay involved, you get a fixed price after the analysis and before I start." },
+    {
+      title: "In the two hours",
+      text: "We go through real cases and look at your systems and data. The question is always where AI takes work off your hands, and where it does not.",
+    },
+    {
+      title: "At the end of the meeting",
+      text: "You have my first assessment: whether I would sign, renegotiate, try it on a smaller scale or walk away. If the project is already running: carry on, change course or stop.",
+    },
+    {
+      title: "Within two days",
+      text: "The same recommendation worked out on one page, with what I would do first. You can forward it as it is.",
+    },
   ],
-  offerCta: "Ask for a date",
+  offerAfter: "If I recommend going ahead, I can work with you from the first test through to production. I quote a separate fixed price for that work up front.",
+  offerCta: "Request a meeting",
   offerShort: "Two hours, 240 euros flat, plus VAT",
-  offerSubject: "Check my AI proposal",
+  offerSubject: "Check my AI project",
   workTitle: "Selected work",
   work: [
     {
       href: MERCEDES,
       title: "Mercedes-Benz: product data that AI can work with",
       label: "Current project",
-      text: "Make a car part lighter and you change what it costs, how it behaves in a crash and how it is built. Mercedes-Benz wants AI agents to weigh all of that together. I work on the integration architecture that connects the product data, and I design the AI approach that builds on it.",
+      text: "Make a car part lighter and you change what it costs, how it behaves in a crash and how it is made. Mercedes-Benz wants AI agents to consider all three. I work on the integration architecture and design the AI approach.",
     },
     {
       title: "operayo: a company on its own AI stack",
       label: "Up and running",
-      text: "I run a full AI stack for my company, with a knowledge base underneath. What I recommend to clients, I have to live with myself.",
+      text: "I run a full AI stack for operayo. At its core are a knowledge base that holds what the company knows in one place, and a software factory in which AI agents build software.",
     },
     {
       href: EJET,
       title: "WAAS eJet: an electric surfboard, from the battery up",
       label: "Hardware, firmware and cloud",
-      text: "I co-developed the battery pack, defined the mainboard with GPS and a mobile connection, and designed the charging stations and the cloud behind them. The board pulls 8 kW with a person standing on it, so its safety rules are fixed in code. No AI gets to improvise there.",
+      text: "I co-developed the battery pack, defined the mainboard and designed the charging stations and the cloud platform. With 8 kW under your feet, the safety rules are fixed in code, without AI.",
     },
     {
       href: LAUNDRY,
       title: "Industrial laundry: 60 million RFID scans a week",
       label: "Sensors and SAP",
-      text: "Twelve million garments, each scanned about five times a week. I designed the platform on SAP BTP that takes in the scans, removes duplicates and keeps the history. A forecast built on double-counted laundry would be worthless.",
+      text: "Twelve million garments, each scanned about five times a week. If a gateway sends the same scans twice, you have not got twice as much laundry. My platform on SAP BTP counts them once.",
     },
     {
       href: FINANCE,
       title: "Trade finance on SAP BTP",
-      text: "Invoices, eligibility checks and funding in one workflow, designed so that an auditor can trace every decision. Any AI that touches money needs that groundwork first.",
+      text: "I designed the workflow so an auditor can trace each invoice from the eligibility check to the payout.",
     },
     {
       href: TENNIS,
       title: "WTA: a new system while the tour kept playing",
-      label: "Replacing a legacy system",
-      text: "Rankings are due every Monday, and prize money can't wait either. I designed the platform that replaced a decades-old system without missing a tournament. Rankings stay fixed rules. AI can help explain them.",
+      label: "Rankings and prize money",
+      text: "The rankings had to be ready every Monday morning, even during the switchover. I designed the new architecture, and we planned the migration around the tournament calendar.",
     },
   ],
   writingTitle: "Writing",
@@ -168,28 +187,23 @@ const en: HomeContent = {
     {
       href: VECTOR,
       title: "Why AI assistants miss documents you know are there",
-      text: "And how to tell whether yours finds the right ones.",
+      text: "How vector search works and why it sometimes misses a close match.",
     },
     {
       href: CLEAN_CORE,
       title: "Cleaning up a large SAP system",
-      text: "What it takes to move custom logic out of a large SAP system that has been collecting it for decades.",
+      text: "Which custom code I would keep in the SAP core and what I would move to SAP BTP.",
     },
   ],
-  aboutTitle: "About me",
-  about:
-    "I founded two IT consultancies and grew teams to 12+ employees, led engineering teams of 40+ people, and architected cloud products serving 5M+ users. I like systems that are still running, and still understandable, years after I've left the room. I also work as an architect or interim CTO.",
-  contact:
-    "Tell me which part of your process is slowing the team down and which systems are involved:",
+  contact: "Send a few lines about your project to",
 };
 
 const de: HomeContent = {
-  metaTitle: "KI-Beratung in Gütersloh: Angebot prüfen lassen | Simon Pamies",
-  metaDescription:
-    "Ich prüfe Ihr KI-Angebot, bevor Sie unterschreiben: zwei Stunden, 240 Euro pauschal zzgl. MwSt., das Ergebnis schriftlich auf einer Seite.",
+  metaTitle: "KI-Beratung in Gütersloh: KI-Projekt prüfen und begleiten | Simon Pamies",
+  metaDescription: "Ich prüfe Ihr geplantes oder laufendes KI-Projekt. Zwei Stunden für 240 Euro pauschal zzgl. MwSt. Innerhalb von zwei Tagen bekommen Sie meine Empfehlung auf einer Seite.",
   ogImagePath: "/images/og-de.png",
   ogImageAlt: "Simon Pamies: Ich prüfe Ihr KI-Angebot, bevor Sie unterschreiben.",
-  headline: "Ich prüfe Ihr KI-Angebot, bevor Sie unterschreiben.",
+  headline: "Ich prüfe Ihr KI-Projekt. Wenn es trägt, bleibe ich, bis es läuft.",
   clients: "Simon Pamies, KI-Berater und Cloud-Architekt. Über 20 Jahre Software, Hardware und Daten.",
   referencesTitle: "Einige Unternehmen, für die ich arbeite oder gearbeitet habe",
   references: [
@@ -199,68 +213,87 @@ const de: HomeContent = {
     { name: "WTA Tour", href: TENNIS },
     { name: "Miele" },
   ],
-  proofTitle: "Vier Beispiele",
   proof: [
     {
-      title: "Support-Tickets",
-      result: "Keine KI nötig",
-      text: "Ein Anbieter wollte sie mit einem Sprachmodell sortieren. Ich habe die Tickets gelesen, und drei Felder und eine Auswahlliste haben gereicht.",
-    },
-    {
       title: "Eine Arztpraxis",
-      result: "1 Minute statt bis zu 10",
-      text: "So lange dauert ein Arztbrief heute im Schnitt, das Prüfen eingerechnet. Die KI hört in der Sprechstunde zu und schreibt den Entwurf, auf einem Rechner in der Praxis.",
+      result: "Im Schnitt 1 Minute pro Arztbrief",
+      text: "Eine Ärztin oder ein Arzt liest jeden Brief. Die Zeit dafür ist mitgerechnet. Die KI läuft auf einem Rechner in der Praxis.",
     },
     {
       title: "Firmenwissen",
       result: "Antworten für über 100 Leute",
-      text: "Das Wissen war über verschiedene Systeme verstreut. Jetzt durchsucht KI es an einem Ort.",
+      text: "Wer eine Frage hat, muss vorher nicht mehr wissen, in welchem System die Antwort steht.",
     },
     {
       title: "WTA Tour",
       href: TENNIS_AI,
       result: "Die Rangliste von morgen",
-      text: "Frühe KI, Jahre vor ChatGPT: Aus Spielplan, Punkten und Form hat sie berechnet, wer es noch zu den WTA Finals schaffen kann. Das half bei der Planung. Die offizielle Rangliste blieb feste Regel.",
+      text: "Jahre vor ChatGPT: Das Modell rechnete mit dem verbleibenden Spielplan, den Punkten, die es noch zu holen gab, und der Form der Spielerinnen. So zeigte es, wer die WTA Finals noch erreichen konnte.",
+    },
+    {
+      title: "Support-Tickets",
+      result: "Keine KI nötig",
+      text: "Ein Anbieter wollte sie mit einem Sprachmodell sortieren. Ich habe zuerst die Tickets gelesen. Drei Felder und eine Auswahlliste haben gereicht.",
     },
   ],
-  intro:
-    "Für Unternehmen, in denen gerade niemand Zeit hat, die Versprechen eines Anbieters zu prüfen. Nach zwei Stunden wissen Sie, ob die KI ihr Geld wert ist und womit ich anfangen würde. Auch wenn darin keine KI vorkommt. Noch kein Angebot? Dann bringen Sie Ihren Plan, einen Ablauf oder eine Idee mit. Ich berate Sie und helfe Ihnen auch bei der Umsetzung.",
-  approachTitle: "Wie ich an KI herangehe",
-  approach: [
-    "Das geht im Konzern mit Hunderten Anwendungen genauso wie im Betrieb mit einer Handvoll. Der erste Schritt ist klein genug, um ihn auszuprobieren, zu messen und wieder zu beenden, wenn er sich nicht rechnet.",
-    "Finanzen, Schifffahrt, Wäscherei, Tennis, Autos: Die Branchen haben wenig gemeinsam, und die Fragen kommen immer wieder. Welches System hat recht? Wer darf entscheiden? Was kostet ein Fehler? Ich suche die einfachste Lösung, die darauf eine Antwort gibt. Die Zeit, die Ihre Leute mit dem Prüfen der Ergebnisse verbringen, rechne ich zum Preis dazu.",
+  intro: "Bevor Sie Geld für KI ausgeben, will ich wissen, welche Arbeit Ihnen die KI abnehmen soll. Läuft das Projekt schon, schaue ich mir an, wer diese Arbeit heute macht. Ich habe genug solcher Projekte gesehen, um Ihnen zu sagen, ob das so aufgeht.",
+  whyTitle: "Warum ich",
+  why: "Ich baue KI-Systeme, und ich baue sie gern. Vorher sehe ich nach, ob eines der Programme, die Sie schon bezahlen, die Arbeit genauso gut erledigt.",
+  whyLink: "Zu den Projekten",
+  stepsTitle: "So läuft die Prüfung ab",
+  steps: [
+    { title: "Wir vereinbaren einen Termin", text: "Wir sprechen per Video. Im Raum Gütersloh komme ich auch zu Ihnen." },
+    {
+      title: "Was Sie mitbringen",
+      text: "Ich unterschreibe zuerst eine Vertraulichkeitsvereinbarung. Bringen Sie Ihr Angebot oder Ihren Plan mit. Läuft das Projekt schon, zeigen Sie mir, wie weit Sie sind. Ein paar echte Beispiele brauche ich in beiden Fällen, gern anonymisiert.",
+    },
+    {
+      title: "Zwei Stunden",
+      text: "Sie zeigen mir an einem Ihrer Beispiele, wie Sie heute vorgehen. Ich frage, was ein Fehler kostet. Am Ende sage ich Ihnen, wozu ich tendiere.",
+    },
+    {
+      title: "Sie bekommen eine Seite",
+      text: "Innerhalb von zwei Tagen, mit meiner Empfehlung und dem, was ich als Erstes tun würde.",
+    },
   ],
-  helpTitle: "Wobei ich helfe",
+  helpTitle: "Wobei ich sonst noch helfe",
   help: [
     {
-      title: "Ein Anbieter will Ihnen KI verkaufen.",
-      text: "Ich lese das Angebot, sehe mir Ihre echten Daten an und vergleiche beides mit einfacheren Wegen zum selben Ergebnis. Dann legen wir einen Test fest, den der Anbieter bestehen muss, bevor Sie den vollen Preis zahlen.",
-    },
-    {
-      title: "Ihr KI-Pilot muss mit echten Geschäftsdaten zurechtkommen.",
-      text: "Wenn Ihr Assistent den Preis vom letzten Jahr nennt, will ich wissen, welche Preisliste er gefunden hat. Ich lege fest, woher er seine Informationen bekommt und wann ein Mensch zustimmen muss.",
+      title: "Der Test mit Ihren Daten",
+      text: "Wenn Ihr Assistent den Preis vom letzten Jahr nennt, will ich wissen, welche Preisliste er gefunden hat. Ich kläre mit Ihnen, welche Preisliste gilt und wann jemand den Preis freigeben muss.",
     },
     {
       title: "Ihre Daten müssen im Haus bleiben.",
-      text: "Dann zieht die KI zu Ihnen. Sie kann auf Ihrer eigenen Hardware laufen, ohne etwas in die Cloud zu schicken. In einer Arztpraxis und anderswo habe ich das so eingerichtet.",
+      text: "Die KI kann auf einem Rechner bei Ihnen laufen, ohne Daten in die Cloud zu schicken. So habe ich es für eine Arztpraxis eingerichtet.",
     },
     {
-      title: "Die KI muss zu Ihren Systemen passen.",
-      text: "Das kann Ihr ERP sein, SAP oder das, was Sie bei AWS oder Google Cloud betreiben. Ich berate Sie bei der Anbindung und dabei, was die KI sehen und ändern darf.",
+      title: "Was die KI lesen und ändern darf",
+      text: "Ich berate Sie bei der Anbindung an ERP-Systeme von SAP und anderen Anbietern sowie an Anwendungen auf AWS oder Google Cloud. Wir klären, welche Daten die KI lesen und welche sie auch ändern darf.",
+    },
+    {
+      title: "IT-Architekt oder CTO auf Zeit",
+      text: "Ich habe zwei IT-Beratungen gegründet, Entwicklungsteams mit über 40 Leuten geleitet und Cloud-Produkte für mehr als 5 Millionen Menschen entworfen.",
     },
   ],
-  offerTitle: "Fangen Sie mit zwei Stunden an. 240 Euro pauschal, zzgl. MwSt.",
+  offerTitle: "Das Angebot",
   offerParts: [
-    { title: "Sie bringen mit", text: "Das Angebot des Anbieters und ein paar echte Beispiele aus dem Alltag. Ein Ablauf oder eine Idee geht auch." },
-    { title: "Wir gehen es durch", text: "Sie zeigen mir, wie heute gearbeitet wird. Ich frage, was ein Fehler kostet und wer ihn bemerken würde." },
-    { title: "Sie nehmen mit", text: "Eine klare Empfehlung: unterschreiben, nachverhandeln, kleiner testen oder lassen. Innerhalb von zwei Tagen bekommen Sie sie auch schriftlich, auf einer Seite zum Weitergeben." },
-    { title: "Wo wir uns treffen", text: "Per Video, im Raum Gütersloh auch bei Ihnen vor Ort." },
-    { title: "Ihre Daten", text: "Ich unterschreibe vorher eine Vertraulichkeitsvereinbarung. Anonymisierte Beispiele genügen." },
-    { title: "Wie es weitergeht", text: "Gar nicht, wenn Sie nicht wollen. Soll ich weiter dabeibleiben, bekommen Sie nach der Analyse einen Festpreis, bevor ich anfange." },
+    {
+      title: "In den zwei Stunden",
+      text: "Wir gehen echte Vorgänge durch und sehen uns Ihre Systeme und Daten an. Die Frage ist immer, wo KI Ihnen Arbeit abnimmt und wo nicht.",
+    },
+    {
+      title: "Am Ende des Gesprächs",
+      text: "Sie haben meine erste Einschätzung: ob ich unterschreiben, nachverhandeln, kleiner testen oder es lassen würde. Läuft das Projekt schon: weitermachen, umbauen oder aufhören.",
+    },
+    {
+      title: "Innerhalb von zwei Tagen",
+      text: "Dieselbe Empfehlung ausgearbeitet auf einer Seite, mit dem, was ich als Erstes tun würde. Sie können sie weitergeben.",
+    },
   ],
+  offerAfter: "Wenn ich Ihnen zu dem Projekt rate, begleite ich Sie auf Wunsch vom ersten Test bis in den Betrieb. Für diese Arbeit nenne ich Ihnen vorab einen eigenen Festpreis.",
   offerCta: "Termin anfragen",
   offerShort: "Zwei Stunden, 240 Euro pauschal, zzgl. MwSt.",
-  offerSubject: "KI-Angebot prüfen",
+  offerSubject: "KI-Projekt prüfen",
   workTitle: "Ausgewählte Projekte",
   workNote: "Der Bericht zu Mercedes-Benz ist auf Deutsch, die übrigen sind auf Englisch.",
   work: [
@@ -268,35 +301,35 @@ const de: HomeContent = {
       href: MERCEDES_DE,
       title: "Mercedes-Benz: Produktdaten, mit denen KI arbeiten kann",
       label: "Aktuelles Projekt",
-      text: "Wer ein Bauteil leichter macht, ändert auch seine Kosten, sein Verhalten beim Crash und seine Fertigung. Mercedes-Benz will, dass KI-Agenten das alles zusammen abwägen. Ich arbeite an der Integrationsarchitektur, die die Produktdaten verbindet, und entwerfe den KI-Ansatz, der darauf aufbaut.",
+      text: "Wer ein Bauteil leichter macht, ändert auch die Kosten, das Crashverhalten und die Fertigung. KI-Agenten sollen das alles zusammen betrachten. Ich arbeite an der Integrationsarchitektur und entwerfe den KI-Ansatz.",
     },
     {
       title: "operayo: eine Firma auf ihrem eigenen KI-Stack",
       label: "In Betrieb",
-      text: "Für meine Firma betreibe ich einen vollständigen KI-Stack mit einer Wissensdatenbank als Grundlage. Was ich Kunden empfehle, muss ich also selbst aushalten.",
+      text: "Für operayo betreibe ich einen vollständigen KI-Stack. Im Kern stehen eine Wissensdatenbank, die das Firmenwissen an einem Ort hält, und eine Software Factory, in der KI-Agenten Software bauen.",
     },
     {
       href: EJET,
       title: "WAAS eJet: ein elektrisches Surfboard, vom Akku aufwärts",
       label: "Hardware, Firmware und Cloud",
-      text: "Ich habe den Akku mitentwickelt, die Hauptplatine mit GPS und Mobilfunk festgelegt und die Ladestationen samt Cloud entworfen. Das Board zieht 8 kW, während jemand darauf steht. Die Sicherheitsregeln sind deshalb fest programmiert. Improvisieren darf dort keine KI.",
+      text: "Den Akku habe ich mitentwickelt, die Hauptplatine festgelegt und die Ladestationen samt Cloud-Plattform entworfen. Bei 8 kW unter den Füßen sind die Sicherheitsregeln fest programmiert, ohne KI.",
     },
     {
       href: LAUNDRY,
       title: "Industriewäscherei: 60 Millionen RFID-Scans pro Woche",
       label: "Sensorik und SAP",
-      text: "Zwölf Millionen Wäschestücke, jedes etwa fünfmal pro Woche gescannt. Ich habe die Plattform auf SAP BTP entworfen, die die Scans annimmt, Dubletten entfernt und den Verlauf aufbewahrt. Eine Prognose auf doppelt gezählter Wäsche wäre wertlos.",
+      text: "Zwölf Millionen Wäschestücke, jedes etwa fünfmal pro Woche gescannt. Wenn ein Gerät dieselben Scans zweimal schickt, darf die Wäsche davon nicht mehr werden. Meine Plattform auf SAP BTP zählt sie nur einmal.",
     },
     {
       href: FINANCE,
       title: "Handelsfinanzierung auf SAP BTP",
-      text: "Rechnungen, Ankaufsprüfung und Finanzierung in einem Ablauf, in dem die Wirtschaftsprüfung jede Entscheidung nachvollziehen kann. Ohne diese Vorarbeit sollte KI nicht in die Nähe von Geld kommen.",
+      text: "Ich habe den Ablauf so entworfen, dass ein Prüfer jede Rechnung von der Ankaufsprüfung bis zur Auszahlung verfolgen kann.",
     },
     {
       href: TENNIS,
       title: "WTA: ein neues System, während die Tour weiterspielt",
-      label: "Altsystem abgelöst",
-      text: "Die Rangliste muss jeden Montag stehen, und auch das Preisgeld kann nicht warten. Ich habe die Plattform entworfen, die ein jahrzehntealtes System abgelöst hat, ohne einen Turniertermin zu verpassen. Die Rangliste bleibt feste Regel. KI kann helfen, sie zu erklären.",
+      label: "Ranglisten und Preisgelder",
+      text: "Montagmorgen musste die Rangliste stehen, auch während der Umstellung. Ich habe die Architektur für das neue System entworfen. Den Wechsel haben wir nach dem Turnierkalender geplant.",
     },
   ],
   writingTitle: "Texte",
@@ -309,18 +342,15 @@ const de: HomeContent = {
     {
       href: VECTOR,
       title: "Warum KI-Assistenten Dokumente übersehen, die nachweislich da sind",
-      text: "Und woran Sie merken, ob Ihrer die richtigen findet.",
+      text: "Wie die Vektorsuche arbeitet und weshalb sie manchmal knapp danebenliegt.",
     },
     {
       href: CLEAN_CORE,
       title: "Ein großes SAP-System aufräumen",
-      text: "Was dazugehört, eigene Logik aus einem großen SAP-System zu lösen, das sie seit Jahrzehnten ansammelt.",
+      text: "Welche Eigenentwicklungen im SAP-System bleiben können und welche ich auf die SAP BTP verlagern würde.",
     },
   ],
-  aboutTitle: "Über mich",
-  about:
-    "Ich habe zwei IT-Beratungen gegründet und Teams auf mehr als 12 Beschäftigte aufgebaut, Entwicklungsteams mit über 40 Leuten geleitet und Cloud-Produkte für mehr als 5 Millionen Menschen entworfen. Ich mag Systeme, die noch laufen und die man noch versteht, wenn ich seit Jahren weg bin. Ich arbeite auch als Architekt oder CTO auf Zeit.",
-  contact: "Schreiben Sie mir, wo es bei Ihnen hakt und welche Systeme beteiligt sind:",
+  contact: "Schreiben Sie mir, was bei Ihnen auf dem Tisch liegt:",
 };
 
 export const home: Record<Lang, HomeContent> = { en, de };

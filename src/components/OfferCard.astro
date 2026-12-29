@@ -3,23 +3,22 @@ import type { HomeContent } from "../i18n/home";
 
 export interface Props {
   t: HomeContent;
-  mailto: string;
 }
 
-const { t, mailto } = Astro.props;
+const { t } = Astro.props;
 ---
 
 <div id="offer" class="scroll-mt-6 rounded-lg border-2 border-primary-main p-6 md:p-8">
   <h2 class="text-2xl font-bold text-text-heading">{t.offerTitle}</h2>
-  <dl class="my-6 grid gap-6 md:grid-cols-3">
+  <dl class="mt-6 grid gap-6 md:grid-cols-3">
     {
       t.offerParts.map(({ title, text }) => (
         <div>
           <dt class="font-bold text-text-heading">{title}</dt>
-          <dd class="mt-1">{text}</dd>
+          <dd class="mt-1 whitespace-pre-line">{text}</dd>
         </div>
       ))
     }
   </dl>
-  <a class="unset button" href={mailto}>{t.offerCta}</a>
+  <p class="mt-6 font-semibold text-text-heading">{t.offerAfter}</p>
 </div>

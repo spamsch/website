@@ -50,7 +50,7 @@ Wohin gehen Ihre Daten, wer darf sie lesen, und werden damit Modelle trainiert? 
 
 ## Was am Ende dabei herauskommt
 
-Eine von vier Empfehlungen: unterschreiben, nachverhandeln, kleiner testen oder lassen. Alle vier sind brauchbare Ergebnisse. Provision von Anbietern nehme ich nicht. Auch ein gutes Angebot wird besser, wenn der Test darin steht.
+Eine von vier Empfehlungen: unterschreiben, nachverhandeln, kleiner testen oder lassen. Alle vier sind brauchbare Ergebnisse. Auch ein gutes Angebot wird besser, wenn der Test darin steht.
 
 Den ersten Teil können Sie heute allein machen. Nehmen Sie fünfzig echte Vorgänge aus der letzten Woche und lesen Sie sie. Das kostet einen Nachmittag, und danach lesen Sie das Angebot anders.
 

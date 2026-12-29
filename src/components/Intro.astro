@@ -41,46 +41,51 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
     </div>
   </div>
 
-  <div class="border-y border-text-muted/40 py-6">
-    <h2 class="mb-4 text-sm font-normal text-text-body">{t.referencesTitle}</h2>
-    <ul class="unset flex flex-wrap gap-x-10 gap-y-3 md:justify-between [&>li]:p-0">
-      {
-        t.references.map(({ name, href }) => (
-          <li class="whitespace-nowrap text-2xl font-extrabold tracking-tight text-text-heading">
-            {href ? <a class="unset hover:text-text-link" href={href}>{name}</a> : name}
-          </li>
-        ))
-      }
-    </ul>
+  <OfferCard t={t} />
+
+  <div>
+    <div class="mb-12 rounded-lg p-6 md:p-10" style="background-color: rgb(var(--color-primary-main) / 0.08)">
+      <h2 class="mb-3 text-sm font-bold uppercase tracking-widest text-primary-main">{t.whyTitle}</h2>
+      <p class="max-w-3xl text-2xl font-bold leading-snug text-text-heading md:text-3xl md:leading-snug" style="text-wrap: balance">
+        {t.why}
+      </p>
+      <h3 class="mb-3 mt-8 text-sm font-normal text-text-muted">{t.referencesTitle}</h3>
+      <ul class="unset flex flex-wrap gap-x-10 gap-y-3 [&>li]:p-0">
+        {
+          t.references.map(({ name, href }) => (
+            <li class="whitespace-nowrap text-xl font-bold tracking-tight text-text-heading">
+              {href ? <a class="unset hover:text-text-link" href={href}>{name}</a> : name}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 font-semibold"><a href="#projects">{t.whyLink} ↓</a></p>
+    </div>
+    <Examples t={t} />
   </div>
 
   <div>
-    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.helpTitle}</h2>
-    <div class="grid gap-8 md:grid-cols-2">
+    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.stepsTitle}</h2>
+    <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
       {
-        t.help.map(({ title, text }) => (
-          <div>
-            <h3 class="font-bold leading-snug text-text-heading">{title}</h3>
-            <p class="mt-2">{text}</p>
+        t.steps.map(({ title, text }, index) => (
+          <div class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
+            <p class="text-4xl font-extrabold leading-none tracking-tight text-primary-main">{index + 1}</p>
+            <div>
+              <h3 class="font-bold leading-snug text-text-heading">{title}</h3>
+              <p class="mt-1">{text}</p>
+            </div>
           </div>
         ))
       }
     </div>
+    <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-semibold">
+      <a class="unset button" href={mailto}>{t.offerCta}</a>
+      <span>{t.offerShort}</span>
+    </p>
   </div>
 
-  <div>
-    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.proofTitle}</h2>
-    <Examples t={t} />
-  </div>
-
-  <OfferCard t={t} mailto={mailto} />
-
-  <div id="ai-integration" class="scroll-mt-6">
-    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.approachTitle}</h2>
-    <div class="max-w-prose space-y-4">{t.approach.map((paragraph) => <p>{paragraph}</p>)}</div>
-  </div>
-
-  <div>
+  <div id="projects" class="scroll-mt-6">
     <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.workTitle}</h2>
     {t.workNote && <p class="-mt-4 mb-6 text-sm text-text-muted">{t.workNote}</p>}
     <div class="grid gap-8 md:grid-cols-2">
@@ -114,14 +119,22 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
     </div>
   </div>
 
-  <div>
-    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.aboutTitle}</h2>
-    <p class="mb-4">
-      {t.about}
-    </p>
-    <p>
-      {t.contact}{" "}
-      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-    </p>
-  </div>
+  <details>
+    <summary class="cursor-pointer text-2xl font-bold text-text-heading">{t.helpTitle}</summary>
+    <div class="mt-6 grid gap-8 md:grid-cols-2">
+      {
+        t.help.map(({ title, text }) => (
+          <div>
+            <h3 class="font-bold leading-snug text-text-heading">{title}</h3>
+            <p class="mt-2">{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </details>
+
+  <p>
+    {t.contact}{" "}
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+  </p>
 </section>
