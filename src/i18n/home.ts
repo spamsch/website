@@ -24,7 +24,6 @@ export type HomeContent = {
   offerParts: { title: string; text: string }[];
   offerCta: string;
   offerShort: string;
-  independence: string;
   offerSubject: string;
   workTitle: string;
   workNote?: string;
@@ -90,10 +89,10 @@ const en: HomeContent = {
     },
   ],
   intro:
-    "For companies with an ERP and nobody in IT who has time for this. After two hours you know whether the AI is worth its price and what I would do first, even if that has no AI in it. No proposal yet? Bring a process or an idea.",
+    "For companies where nobody has the time to check what a vendor promises. After two hours you know whether the AI is worth its price and what I would do first, even if that has no AI in it. No proposal yet? Bring a process or an idea. I advise you and help you along the way.",
   approachTitle: "How I approach AI",
   approach: [
-    "This works for a group with hundreds of applications and for a company with one ERP. The first step is small enough to run, measure and stop if it doesn't pay.",
+    "This works for a group with hundreds of applications and for a company with a handful. The first step is small enough to run, measure and stop if it doesn't pay.",
     "Finance, shipping, laundry, tennis, cars: the businesses have little in common, and the questions keep coming back. Which system is right? Who is allowed to decide? What does a mistake cost? I look for the simplest thing that answers them, and I count the time people spend checking the result as part of the price.",
   ],
   helpTitle: "Where I can help",
@@ -126,7 +125,6 @@ const en: HomeContent = {
   ],
   offerCta: "Ask for a date",
   offerShort: "Two hours, 240 euros flat, plus VAT",
-  independence: "I take no commission from vendors.",
   offerSubject: "Check my AI proposal",
   workTitle: "Selected work",
   work: [
@@ -226,10 +224,10 @@ const de: HomeContent = {
     },
   ],
   intro:
-    "Für Betriebe mit einem ERP und niemandem, der in der IT gerade Zeit hat. Nach zwei Stunden wissen Sie, ob die KI ihr Geld wert ist und womit ich anfangen würde. Auch wenn darin keine KI vorkommt. Noch kein Angebot? Dann bringen Sie einen Ablauf oder eine Idee mit.",
+    "Für Unternehmen, in denen gerade niemand Zeit hat, die Versprechen eines Anbieters zu prüfen. Nach zwei Stunden wissen Sie, ob die KI ihr Geld wert ist und womit ich anfangen würde. Auch wenn darin keine KI vorkommt. Noch kein Angebot? Dann bringen Sie einen Ablauf oder eine Idee mit. Ich berate Sie und helfe Ihnen auch bei der Umsetzung.",
   approachTitle: "Wie ich an KI herangehe",
   approach: [
-    "Das geht im Konzern mit Hunderten Anwendungen genauso wie im Betrieb mit einem einzigen ERP. Der erste Schritt ist klein genug, um ihn auszuprobieren, zu messen und wieder zu beenden, wenn er sich nicht rechnet.",
+    "Das geht im Konzern mit Hunderten Anwendungen genauso wie im Betrieb mit einer Handvoll. Der erste Schritt ist klein genug, um ihn auszuprobieren, zu messen und wieder zu beenden, wenn er sich nicht rechnet.",
     "Finanzen, Schifffahrt, Wäscherei, Tennis, Autos: Die Branchen haben wenig gemeinsam, und die Fragen kommen immer wieder. Welches System hat recht? Wer darf entscheiden? Was kostet ein Fehler? Ich suche die einfachste Lösung, die darauf eine Antwort gibt. Die Zeit, die Ihre Leute mit dem Prüfen der Ergebnisse verbringen, rechne ich zum Preis dazu.",
   ],
   helpTitle: "Wobei ich helfe",
@@ -262,7 +260,6 @@ const de: HomeContent = {
   ],
   offerCta: "Termin anfragen",
   offerShort: "Zwei Stunden, 240 Euro pauschal, zzgl. MwSt.",
-  independence: "Ich nehme keine Provision von Anbietern.",
   offerSubject: "KI-Angebot prüfen",
   workTitle: "Ausgewählte Projekte",
   workNote: "Der Bericht zu Mercedes-Benz ist auf Deutsch, die übrigen sind auf Englisch.",
