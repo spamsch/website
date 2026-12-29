@@ -23,11 +23,7 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
     >
       {t.headline}
     </h1>
-    <p class="max-w-prose text-lg mb-6">{t.intro}</p>
-    <p class="flex flex-wrap items-center gap-x-6 gap-y-3 font-semibold">
-      <a class="unset button" href={mailto}>{t.offerCta}</a>
-      <span>{t.offerShort}</span>
-    </p>
+    <p class="max-w-prose text-lg">{t.intro}</p>
     </div>
     <div class="flex items-center gap-4 md:block">
       <img
@@ -44,7 +40,7 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
   <OfferCard t={t} />
 
   <div>
-    <div class="mb-12 rounded-lg p-6 md:p-10" style="background-color: rgb(var(--color-primary-main) / 0.08)">
+    <div class="mb-8 rounded-lg p-6 md:p-10" style="background-color: rgb(var(--color-primary-main) / 0.08)">
       <h2 class="mb-3 text-sm font-bold uppercase tracking-widest text-primary-main">{t.whyTitle}</h2>
       <p class="max-w-3xl text-2xl font-bold leading-snug text-text-heading md:text-3xl md:leading-snug" style="text-wrap: balance">
         {t.why}
@@ -59,31 +55,21 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
           ))
         }
       </ul>
-      <p class="mt-8 font-semibold"><a href="#projects">{t.whyLink} ↓</a></p>
     </div>
-    <Examples t={t} />
-  </div>
-
-  <div>
-    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.stepsTitle}</h2>
-    <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
-      {
-        t.steps.map(({ title, text }, index) => (
-          <div class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
-            <p class="text-4xl font-extrabold leading-none tracking-tight text-primary-main">{index + 1}</p>
-            <div>
-              <h3 class="font-bold leading-snug text-text-heading">{title}</h3>
-              <p class="mt-1">{text}</p>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-    <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-semibold">
+    <p class="flex flex-wrap items-center gap-x-6 gap-y-3 font-semibold">
       <a class="unset button" href={mailto}>{t.offerCta}</a>
       <span>{t.offerShort}</span>
     </p>
   </div>
+
+  <details>
+    <summary class="cursor-pointer text-2xl font-bold text-text-heading">{t.moreTitle}</summary>
+    <div class="mt-10 space-y-16">
+  <div>
+    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.proofTitle}</h2>
+    <Examples t={t} />
+  </div>
+
 
   <div id="projects" class="scroll-mt-6">
     <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.workTitle}</h2>
@@ -119,9 +105,9 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
     </div>
   </div>
 
-  <details>
-    <summary class="cursor-pointer text-2xl font-bold text-text-heading">{t.helpTitle}</summary>
-    <div class="mt-6 grid gap-8 md:grid-cols-2">
+  <div>
+    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.helpTitle}</h2>
+    <div class="grid gap-8 md:grid-cols-2">
       {
         t.help.map(({ title, text }) => (
           <div>
@@ -130,6 +116,8 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
           </div>
         ))
       }
+    </div>
+  </div>
     </div>
   </details>
 

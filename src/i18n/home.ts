@@ -17,9 +17,8 @@ export type HomeContent = {
   intro: string;
   whyTitle: string;
   why: string;
-  whyLink: string;
-  stepsTitle: string;
-  steps: { title: string; text: string }[];
+  moreTitle: string;
+  proofTitle: string;
   helpTitle: string;
   help: Entry[];
   offerTitle: string;
@@ -89,24 +88,9 @@ const en: HomeContent = {
   ],
   intro: "Before you spend money on AI, I want to know what work the AI is supposed to take off your hands. If the project is already under way, I look at who is doing that work today. I have seen enough of these projects to tell you whether it will work out that way.",
   whyTitle: "Why me",
-  why: "I build AI systems, and I enjoy it. First I check whether software you already pay for can do the job just as well.",
-  whyLink: "See the projects",
-  stepsTitle: "How the review works",
-  steps: [
-    { title: "We arrange a time", text: "We meet by video. If you are in or near Gütersloh, I can come to your office." },
-    {
-      title: "What to bring",
-      text: "I sign a confidentiality agreement first. Bring the proposal or your plan. If work has already started, show me how far you have got. Either way, I need a few real examples, anonymised if you like.",
-    },
-    {
-      title: "Two hours",
-      text: "You show me how you handle one of those cases today. I ask what a mistake costs. At the end I tell you which way I lean.",
-    },
-    {
-      title: "You get one page",
-      text: "Within two days, with my recommendation and what I would do first.",
-    },
-  ],
+  why: "I build AI systems, and I enjoy it. I have been building software for more than 20 years, and I work with the latest models and technologies every day, for clients and in my own company.",
+  moreTitle: "Examples, projects and writing",
+  proofTitle: "Examples",
   helpTitle: "What else I help with",
   help: [
     {
@@ -238,24 +222,9 @@ const de: HomeContent = {
   ],
   intro: "Bevor Sie Geld für KI ausgeben, will ich wissen, welche Arbeit Ihnen die KI abnehmen soll. Läuft das Projekt schon, schaue ich mir an, wer diese Arbeit heute macht. Ich habe genug solcher Projekte gesehen, um Ihnen zu sagen, ob das so aufgeht.",
   whyTitle: "Warum ich",
-  why: "Ich baue KI-Systeme, und ich baue sie gern. Vorher sehe ich nach, ob eines der Programme, die Sie schon bezahlen, die Arbeit genauso gut erledigt.",
-  whyLink: "Zu den Projekten",
-  stepsTitle: "So läuft die Prüfung ab",
-  steps: [
-    { title: "Wir vereinbaren einen Termin", text: "Wir sprechen per Video. Im Raum Gütersloh komme ich auch zu Ihnen." },
-    {
-      title: "Was Sie mitbringen",
-      text: "Ich unterschreibe zuerst eine Vertraulichkeitsvereinbarung. Bringen Sie Ihr Angebot oder Ihren Plan mit. Läuft das Projekt schon, zeigen Sie mir, wie weit Sie sind. Ein paar echte Beispiele brauche ich in beiden Fällen, gern anonymisiert.",
-    },
-    {
-      title: "Zwei Stunden",
-      text: "Sie zeigen mir an einem Ihrer Beispiele, wie Sie heute vorgehen. Ich frage, was ein Fehler kostet. Am Ende sage ich Ihnen, wozu ich tendiere.",
-    },
-    {
-      title: "Sie bekommen eine Seite",
-      text: "Innerhalb von zwei Tagen, mit meiner Empfehlung und dem, was ich als Erstes tun würde.",
-    },
-  ],
+  why: "Ich baue KI-Systeme, und ich baue sie gern. Seit über 20 Jahren entwickle ich Software, und mit den neuesten Modellen und Technologien arbeite ich jeden Tag, bei Kunden und in meiner eigenen Firma.",
+  moreTitle: "Beispiele, Projekte und Texte",
+  proofTitle: "Beispiele",
   helpTitle: "Wobei ich sonst noch helfe",
   help: [
     {
