@@ -13,6 +13,7 @@ import GoogleFont from "./GoogleFont.astro";
 import FontAwesome from "./FontAwesome.astro";
 import ThemeScript from "./ThemeScript.astro";
 import Favicon from "./Favicon.astro";
+import Stats from "../components/Stats.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import type { Lang } from "../i18n/home";
@@ -21,9 +22,10 @@ export interface Props {
   lang?: Lang;
   // the homepage needs room for its diagram
   wide?: boolean;
+  alternates?: Record<Lang, string>;
 }
 
-const { lang = "en", wide = false } = Astro.props;
+const { lang = "en", wide = false, alternates } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -34,6 +36,7 @@ const { lang = "en", wide = false } = Astro.props;
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="generator" content="Blogster" />
     <Favicon />
+    <Stats />
     <slot name="meta" />
     <link rel="human-json" href="/human.json" />
     <GoogleFont />
@@ -44,7 +47,7 @@ const { lang = "en", wide = false } = Astro.props;
   <body
     class:list={["min-h-screen mx-auto px-6 sm:px-8", wide ? "max-w-5xl" : "max-w-3xl"]}
   >
-    <Header lang={lang} />
+    <Header lang={lang} alternates={alternates} />
     <main id="main">
       <slot name="main" />
     </main>

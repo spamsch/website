@@ -24,6 +24,9 @@ const { germanPath } = Astro.props;
       .map((language) => language.slice(0, 2).toLowerCase())
       .find((language) => language === "de" || language === "en");
     if ((chosen || preferred) === "de") {
+      // counted here, because the German page would only see this page as the source
+      window.leavingForGerman = true;
+      window.countVisit(germanPath, "", false);
       location.replace(germanPath + location.search + location.hash);
     }
   })();

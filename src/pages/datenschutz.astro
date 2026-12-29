@@ -1,0 +1,42 @@
+---
+import PageMeta from "../components/PageMeta.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import { SITE_TITLE } from "../config";
+
+const alternates = { en: "/privacy/", de: "/datenschutz/" };
+---
+
+<PageLayout lang="de" alternates={alternates}>
+  <PageMeta title={`Datenschutzerklärung | ${SITE_TITLE}`} description="Welche Daten diese Seite verarbeitet und warum." alternates={alternates} slot="meta" />
+  <article slot="main" class="prose max-w-none prose-sleek pt-4 mb-8">
+    <h1>Datenschutzerklärung</h1>
+    <p>Diese Seite setzt keine Cookies, zeigt keine Werbung und bindet nichts von sozialen Netzwerken ein. Schriften und Bilder liegen auf der Seite selbst. Was trotzdem an Daten anfällt, steht hier.</p>
+
+    <h2>Verantwortlicher</h2>
+    <p>Simon Pamies, Langer Weg 7, 33334 Gütersloh, Deutschland<br />E-Mail: <a href="mailto:simon@pamies.de">simon@pamies.de</a></p>
+
+    <h2>Aufruf der Seite (Hosting)</h2>
+    <p>Die Seite liegt bei Netlify, Inc. in den USA. Wenn Sie eine Seite aufrufen, verarbeitet Netlify Ihre IP-Adresse, den Zeitpunkt, die aufgerufene Adresse und die Angaben, die Ihr Browser mitschickt, etwa Browser und Betriebssystem. Ohne diese Daten lässt sich die Seite nicht ausliefern und nicht vor Angriffen schützen.</p>
+    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist eine Seite, die erreichbar und sicher ist. Netlify arbeitet als Auftragsverarbeiter. Für die Übermittlung in die USA sieht der <a href="https://www.netlify.com/pdf/netlify-dpa.pdf">Vertrag zur Auftragsverarbeitung</a> die Standardvertragsklauseln der EU-Kommission vor.</p>
+
+    <h2>Besucherzählung</h2>
+    <p>Ich zähle, welche Seiten gelesen werden, damit ich weiß, was nützt. Dafür läuft die freie Software GoatCounter auf meinem eigenen Server in der EU, den ich bei der velia.net Internetdienste GmbH gemietet habe. Die Zahlen gehen an niemanden sonst.</p>
+    <p>Beim Aufruf einer Seite schickt Ihr Browser deren Adresse und Titel an diesen Server, dazu die Seite, von der Sie kommen, falls es eine fremde ist. Ein Klick auf einen E-Mail-Link wird ebenfalls gezählt, nicht aber, ob oder was Sie schreiben. Wie bei jeder Verbindung kommen IP-Adresse und Browserkennung mit. Daraus werden Land, Browser und Betriebssystem bestimmt. Damit ein Besuch nicht doppelt zählt, merkt sich der Server IP-Adresse und Browserkennung bis zu acht Stunden nach Ihrem letzten Aufruf im Arbeitsspeicher. Startet er neu, legt er sie dafür kurz in seiner Datenbank ab und löscht sie dort gleich wieder.</p>
+    <p>Gespeichert werden Summen, zum Beispiel: Seite, Stunde, Zahl der Besuche. Darüber hinaus werden weder IP-Adressen noch einzelne Besuche von Menschen gespeichert. Erkennt die Software einen automatischen Abruf, etwa durch eine Suchmaschine, hebt sie ihn bis zu 30 Tage einzeln auf. Die Summen lösche ich nach zwei Jahren. In Ihrem Browser wird für die Zählung nichts abgelegt.</p>
+    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist, die Seite anhand einfacher Zahlen zu verbessern. Sie können der Zählung widersprechen, eine E-Mail genügt. Wenn Ihr Browser JavaScript oder die Adresse stats.pamies.de blockiert, werden Sie nicht gezählt, und die Seite funktioniert trotzdem.</p>
+
+    <h2>Einstellungen in Ihrem Browser</h2>
+    <p>Wenn Sie die Sprache wählen, merkt sich Ihr Browser das (Eintrag „language“ im lokalen Speicher), bis Sie es löschen. Hell oder dunkel merkt er sich, bis Sie den Tab schließen (Eintrag „theme“). Beides bleibt in Ihrem Browser und wird nicht an mich übertragen. Gespeichert wird es, damit die von Ihnen gewählte Einstellung wirkt (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+
+    <h2>Wenn Sie mir schreiben</h2>
+    <p>Schreiben Sie mir eine E-Mail, verarbeite ich Ihre Adresse und den Inhalt, um zu antworten. Geht es um einen Auftrag, ist Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage, sonst Art. 6 Abs. 1 lit. f DSGVO, mein Interesse an der Beantwortung. Ich lösche die Nachrichten, wenn sie nicht mehr gebraucht werden und keine gesetzliche Aufbewahrungsfrist gilt.</p>
+
+    <h2>Ihre Rechte</h2>
+    <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20).</p>
+    <p><strong>Widerspruchsrecht: Soweit ich Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeite, können Sie dem aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</strong> Eine E-Mail an <a href="mailto:simon@pamies.de">simon@pamies.de</a> genügt.</p>
+    <p>Sie können sich außerdem bei einer Datenschutzaufsichtsbehörde beschweren. Für mich zuständig ist die <a href="https://www.ldi.nrw.de">Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen</a>.</p>
+    <p>Sie müssen mir keine Daten geben. Ohne IP-Adresse kann die Seite allerdings nicht ausgeliefert werden. Eine automatisierte Entscheidung oder ein Profiling findet nicht statt.</p>
+
+    <p>Stand: 29. Dezember 2026</p>
+  </article>
+</PageLayout>

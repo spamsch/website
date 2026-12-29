@@ -1,0 +1,42 @@
+---
+import PageMeta from "../components/PageMeta.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import { SITE_TITLE } from "../config";
+
+const alternates = { en: "/privacy/", de: "/datenschutz/" };
+---
+
+<PageLayout lang="en" alternates={alternates}>
+  <PageMeta title={`Privacy policy | ${SITE_TITLE}`} description="What data this site processes, and why." alternates={alternates} slot="meta" />
+  <article slot="main" class="prose max-w-none prose-sleek pt-4 mb-8">
+    <h1>Privacy policy</h1>
+    <p>This site sets no cookies, shows no ads and embeds nothing from social networks. Fonts and images are served by the site itself. This page describes the data that is processed anyway. The <a href="/datenschutz">German version</a> is the binding one.</p>
+
+    <h2>Who is responsible</h2>
+    <p>Simon Pamies, Langer Weg 7, 33334 Gütersloh, Germany<br />Email: <a href="mailto:simon@pamies.de">simon@pamies.de</a></p>
+
+    <h2>Visiting the site (hosting)</h2>
+    <p>The site is hosted by Netlify, Inc. in the USA. When you open a page, Netlify processes your IP address, the time, the address you requested and what your browser sends along, such as browser and operating system. Without this data the site can't be delivered or protected from attacks.</p>
+    <p>The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is a site that is available and secure. Netlify acts as a processor. For the transfer to the USA, its <a href="https://www.netlify.com/pdf/netlify-dpa.pdf">data processing agreement</a> provides for the EU Commission's standard contractual clauses.</p>
+
+    <h2>Counting visits</h2>
+    <p>I count which pages are read so that I know what is useful. For this I run the open-source software GoatCounter on my own server in the EU, rented from velia.net Internetdienste GmbH. Nobody else receives the numbers.</p>
+    <p>When you open a page, your browser sends its address and title to this server, along with the page you came from if that was another site. A click on an email link is counted too, but not whether you write or what. As with any connection, your IP address and browser identification come with it. They are used to work out country, browser and operating system. To avoid counting a visit twice, the server remembers IP address and browser identification in memory for up to eight hours after your last page view. When it restarts, it puts them in its database for a moment and deletes them there straight away.</p>
+    <p>What gets stored are totals, for example: page, hour, number of visits. Beyond that, neither IP addresses nor individual visits by people are stored. If the software recognises an automated request, from a search engine for example, it keeps that single request for up to 30 days. I delete the totals after two years. Nothing is stored in your browser for the count.</p>
+    <p>The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is improving the site with simple numbers. You can object to being counted; an email is enough. If your browser blocks JavaScript or the address stats.pamies.de, you are not counted and the site still works.</p>
+
+    <h2>Settings in your browser</h2>
+    <p>If you choose a language, your browser remembers it (entry "language" in local storage) until you delete it. It remembers light or dark until you close the tab (entry "theme"). Both stay in your browser and are not sent to me. They are stored so that the setting you chose takes effect (Section 25(2) no. 2 TDDDG).</p>
+
+    <h2>If you write to me</h2>
+    <p>If you email me, I process your address and the content in order to reply. If it concerns an assignment, the legal basis is Art. 6(1)(b) GDPR, otherwise Art. 6(1)(f) GDPR, my interest in answering you. I delete messages when they are no longer needed and no legal retention period applies.</p>
+
+    <h2>Your rights</h2>
+    <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20).</p>
+    <p><strong>Right to object: where I process data on the basis of Art. 6(1)(f) GDPR, you can object at any time on grounds relating to your particular situation (Art. 21 GDPR).</strong> An email to <a href="mailto:simon@pamies.de">simon@pamies.de</a> is enough.</p>
+    <p>You can also complain to a data protection authority. The one responsible for me is the <a href="https://www.ldi.nrw.de">Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen</a>.</p>
+    <p>You don't have to give me any data. Without an IP address, however, the site can't be delivered. There is no automated decision-making and no profiling.</p>
+
+    <p>Last updated: 29 December 2026</p>
+  </article>
+</PageLayout>

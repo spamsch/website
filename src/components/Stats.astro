@@ -1,0 +1,31 @@
+---
+/*
+  Counts page views and clicks on mail links in GoatCounter on stats.pamies.de.
+  Goes in the <head> before the "meta" slot, because LanguageRedirect calls countVisit.
+  Sends the path, the page title and the page a visitor came from, nothing about the device,
+  and stores nothing in the browser. What is sent here has to match /datenschutz and /privacy.
+*/
+---
+
+<script is:inline>
+  (() => {
+    window.countVisit = (path, title, isEvent) => {
+      // the server accepts counts from the live site only
+      if (location.hostname !== "simon.pamies.de" || !navigator.sendBeacon) return;
+      const query = new URLSearchParams({ p: path, t: title });
+      if (isEvent) query.set("e", "true");
+      if (document.referrer && new URL(document.referrer).host !== location.host) {
+        query.set("r", document.referrer);
+      }
+      navigator.sendBeacon("https://stats.pamies.de/count?" + query);
+    };
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.leavingForGerman) return;
+      window.countVisit(location.pathname, document.title);
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest && event.target.closest('a[href^="mailto:"]');
+        if (link) window.countVisit("mail-link-" + document.documentElement.lang, "Click on a mail link", true);
+      });
+    });
+  })();
+</script>
