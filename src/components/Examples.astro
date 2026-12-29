@@ -6,42 +6,17 @@ export interface Props {
 }
 
 const { t } = Astro.props;
-const [inTitle, aiTitle, personTitle] = t.proofColumns;
 ---
 
-<div class="space-y-10">
+<div class="grid gap-x-12 gap-y-10 md:grid-cols-2">
   {
-    t.proof.map(({ title, href, label, input, ai, person, result, note }) => (
-      <article>
-        <h3 class="text-xl font-bold text-text-heading">
-          {href ? <a href={href}>{title}</a> : title}
-          <span class="ml-2 text-sm font-normal text-text-muted">{label}</span>
-        </h3>
-        <dl class="mt-3 grid gap-1 md:grid-cols-3">
-          <div class="rounded border-2 border-text-muted p-4">
-            <dt class="text-sm">{inTitle}</dt>
-            <dd class="font-semibold leading-snug text-text-bold">{input}</dd>
-          </div>
-          {person ? (
-            <Fragment>
-              <div class="rounded bg-primary-main p-4 text-bg-body">
-                <dt class="text-sm">{aiTitle}</dt>
-                <dd class="font-semibold leading-snug">{ai}</dd>
-              </div>
-              <div class="rounded bg-text-heading p-4 text-bg-body">
-                <dt class="text-sm">{personTitle}</dt>
-                <dd class="font-semibold leading-snug">{person}</dd>
-              </div>
-            </Fragment>
-          ) : (
-            <div class="rounded bg-text-heading p-4 text-bg-body md:col-span-2">
-              <dt class="text-sm">{t.noAi}</dt>
-              <dd class="font-semibold leading-snug">{ai}</dd>
-            </div>
-          )}
-        </dl>
-        {result && <p class="mt-3 text-lg font-bold text-text-heading">{result}</p>}
-        {note && <p class="mt-2 max-w-prose">{note}</p>}
+    t.proof.map(({ title, href, result, text }) => (
+      <article class="border-t-2 border-primary-main pt-4">
+        <h3 class="font-semibold text-text-body">{href ? <a href={href}>{title}</a> : title}</h3>
+        <p class="mt-1 text-3xl font-extrabold leading-tight tracking-tight text-text-heading" style="text-wrap: balance">
+          {result}
+        </p>
+        <p class="mt-3">{text}</p>
       </article>
     ))
   }

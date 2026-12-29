@@ -1,16 +1,6 @@
 export type Lang = "en" | "de";
 
-type Example = {
-  title: string;
-  href?: string;
-  label: string;
-  input: string;
-  // without AI, `ai` holds what was built instead and `person` is empty
-  ai: string;
-  person?: string;
-  result?: string;
-  note?: string;
-};
+type Example = { title: string; href?: string; result: string; text: string };
 
 type Entry = { title: string; text: string; href?: string; label?: string };
 
@@ -24,8 +14,6 @@ export type HomeContent = {
   referencesTitle: string;
   references: { name: string; href?: string }[];
   proofTitle: string;
-  proofColumns: [string, string, string];
-  noAi: string;
   proof: Example[];
   intro: string;
   approachTitle: string;
@@ -36,6 +24,7 @@ export type HomeContent = {
   offerParts: { title: string; text: string }[];
   offerCta: string;
   offerShort: string;
+  independence: string;
   offerSubject: string;
   workTitle: string;
   workNote?: string;
@@ -53,6 +42,7 @@ const SHELL = "/blog/shell-eta-exchange";
 const EJET = "/blog/waas-ejet-connected-platform";
 const LAUNDRY = "/blog/bardusch-rfid-laundry-platform";
 const TENNIS = "/blog/wta-baseline-modernization";
+const TENNIS_AI = "/blog/wta-tennis-analytics";
 const SAILING = "/blog/sap-sailing-analytics";
 const FINANCE = "/blog/liquidity-hub-trade-finance-platform";
 const VECTOR = "/blog/vector-search-reality-check";
@@ -75,41 +65,28 @@ const en: HomeContent = {
     { name: "WTA Tour", href: TENNIS },
     { name: "Miele" },
   ],
-  proofTitle: "Four jobs, four different answers",
-  proofColumns: ["What comes in", "What the AI does", "What a person decides"],
-  noAi: "No AI needed",
+  proofTitle: "Four examples",
   proof: [
     {
       title: "Support tickets",
-      label: "Proposal reviewed",
-      input: "A form with one big text box, and an offer for a language model to sort the result",
-      ai: "I read the tickets. Three fields and a dropdown later, far fewer landed with the wrong team.",
+      result: "No AI needed",
+      text: "A vendor wanted to sort them with a language model. I read the tickets, and three fields and a dropdown did the job.",
     },
     {
       title: "A medical practice",
-      label: "In use",
-      input: "The conversation during the visit, and the patient's records",
-      ai: "Drafts the doctor's letter and cites its sources",
-      person: "The doctor reads the letter and approves it",
-      result: "The letter is ready when the patient walks out. It used to take up to 10 minutes, now it takes 1 minute on average, including the doctor's check.",
-      note: "Listening and writing both happen on a machine in the practice, with no cloud model involved.",
+      result: "1 minute instead of up to 10",
+      text: "That is what a doctor's letter takes on average now, including the check. The AI listens during the visit and writes the draft, on a machine in the practice.",
     },
     {
-      title: "Company knowledge in one place",
-      label: "In use with 100+ users",
-      input: "Knowledge scattered across different systems",
-      ai: "Searches one shared knowledge base and answers from it",
-      person: "Which sources go in",
-      note: "Most companies already have the answer somewhere. The work is bringing the sources together so that AI can find it.",
+      title: "Company knowledge",
+      result: "100+ people get answers",
+      text: "The knowledge used to be scattered across different systems. Now AI searches it in one place.",
     },
     {
-      title: "Shell",
-      href: SHELL,
-      label: "Proof of concept",
-      input: "Emails from ships, each written differently",
-      ai: "Proposes the arrival time",
-      person: "An analyst confirms or corrects it",
-      note: "Fixed rules couldn't cope with these emails. The same pattern fits orders that arrive as PDFs.",
+      title: "WTA Tour",
+      href: TENNIS_AI,
+      result: "Tomorrow's rankings, today",
+      text: "Early AI, years before ChatGPT: from schedule, points and form it worked out who could still reach the WTA Finals. That helped with planning. The official rankings stayed fixed rules.",
     },
   ],
   intro:
@@ -131,7 +108,7 @@ const en: HomeContent = {
     },
     {
       title: "Your data has to stay in the building.",
-      text: "Then the AI moves in with it. It can run on your own hardware, without sending anything to the cloud. I have set this up in a medical practice.",
+      text: "Then the AI moves in with it. It can run on your own hardware, without sending anything to the cloud. I have set this up in a medical practice and others.",
     },
     {
       title: "The AI has to fit the systems you have.",
@@ -149,6 +126,7 @@ const en: HomeContent = {
   ],
   offerCta: "Ask for a date",
   offerShort: "Two hours, 240 euros flat, plus VAT",
+  independence: "I take no commission from vendors.",
   offerSubject: "Check my AI proposal",
   workTitle: "Selected work",
   work: [
@@ -223,41 +201,28 @@ const de: HomeContent = {
     { name: "WTA Tour", href: TENNIS },
     { name: "Miele" },
   ],
-  proofTitle: "Vier Aufgaben, vier verschiedene Antworten",
-  proofColumns: ["Was hereinkommt", "Was die KI macht", "Was ein Mensch entscheidet"],
-  noAi: "Ohne KI gelöst",
+  proofTitle: "Vier Beispiele",
   proof: [
     {
       title: "Support-Tickets",
-      label: "Angebot geprüft",
-      input: "Ein Formular mit einem einzigen Textfeld und ein Angebot für ein Sprachmodell, das die Tickets sortiert",
-      ai: "Ich habe die Tickets gelesen. Drei Felder und eine Auswahlliste später landeten deutlich weniger beim falschen Team.",
+      result: "Keine KI nötig",
+      text: "Ein Anbieter wollte sie mit einem Sprachmodell sortieren. Ich habe die Tickets gelesen, und drei Felder und eine Auswahlliste haben gereicht.",
     },
     {
       title: "Eine Arztpraxis",
-      label: "Im Einsatz",
-      input: "Das Gespräch in der Sprechstunde und die Patientenakte",
-      ai: "Entwirft den Arztbrief und nennt die Quellen",
-      person: "Ärztin oder Arzt liest den Brief und gibt ihn frei",
-      result: "Der Brief ist fertig, wenn der Patient aus der Tür geht. Früher hat er bis zu 10 Minuten gekostet, heute im Schnitt 1 Minute, das Prüfen eingerechnet.",
-      note: "Zuhören und Schreiben laufen auf einem Rechner in der Praxis, ganz ohne Cloud-Modell.",
+      result: "1 Minute statt bis zu 10",
+      text: "So lange dauert ein Arztbrief heute im Schnitt, das Prüfen eingerechnet. Die KI hört in der Sprechstunde zu und schreibt den Entwurf, auf einem Rechner in der Praxis.",
     },
     {
-      title: "Firmenwissen an einem Ort",
-      label: "Im Einsatz mit über 100 Nutzern",
-      input: "Wissen, das über verschiedene Systeme verstreut ist",
-      ai: "Durchsucht eine gemeinsame Wissensdatenbank und antwortet daraus",
-      person: "Welche Quellen hineinkommen",
-      note: "Die Antwort liegt in den meisten Unternehmen schon irgendwo. Die Arbeit besteht darin, die Quellen so zusammenzuführen, dass KI sie findet.",
+      title: "Firmenwissen",
+      result: "Antworten für über 100 Leute",
+      text: "Das Wissen war über verschiedene Systeme verstreut. Jetzt durchsucht KI es an einem Ort.",
     },
     {
-      title: "Shell",
-      href: SHELL,
-      label: "Proof of Concept",
-      input: "E-Mails von Schiffen, jede anders geschrieben",
-      ai: "Schlägt die Ankunftszeit vor",
-      person: "Bestätigt oder korrigiert sie",
-      note: "Feste Regeln sind an diesen E-Mails gescheitert. Das Muster passt auch auf Bestellungen, die als PDF kommen.",
+      title: "WTA Tour",
+      href: TENNIS_AI,
+      result: "Die Rangliste von morgen",
+      text: "Frühe KI, Jahre vor ChatGPT: Aus Spielplan, Punkten und Form hat sie berechnet, wer es noch zu den WTA Finals schaffen kann. Das half bei der Planung. Die offizielle Rangliste blieb feste Regel.",
     },
   ],
   intro:
@@ -279,7 +244,7 @@ const de: HomeContent = {
     },
     {
       title: "Ihre Daten müssen im Haus bleiben.",
-      text: "Dann zieht die KI zu Ihnen. Sie kann auf Ihrer eigenen Hardware laufen, ohne etwas in die Cloud zu schicken. In einer Arztpraxis habe ich das so eingerichtet.",
+      text: "Dann zieht die KI zu Ihnen. Sie kann auf Ihrer eigenen Hardware laufen, ohne etwas in die Cloud zu schicken. In einer Arztpraxis und anderswo habe ich das so eingerichtet.",
     },
     {
       title: "Die KI muss zu Ihren Systemen passen.",
@@ -297,6 +262,7 @@ const de: HomeContent = {
   ],
   offerCta: "Termin anfragen",
   offerShort: "Zwei Stunden, 240 Euro pauschal, zzgl. MwSt.",
+  independence: "Ich nehme keine Provision von Anbietern.",
   offerSubject: "KI-Angebot prüfen",
   workTitle: "Ausgewählte Projekte",
   workNote: "Der Bericht zu Mercedes-Benz ist auf Deutsch, die übrigen sind auf Englisch.",
