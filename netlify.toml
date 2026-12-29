@@ -14,7 +14,7 @@
 
 # Send the default Netlify address to the real domain
 [[redirects]]
-  from = "https://simon-website.netlify.app/*"
+  from = "https://simon-pamies-website.netlify.app/*"
   to = "https://simon.pamies.de/:splat"
   status = 301
   force = true
