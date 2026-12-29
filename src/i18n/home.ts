@@ -89,7 +89,7 @@ const en: HomeContent = {
     },
   ],
   intro:
-    "For companies where nobody has the time to check what a vendor promises. After two hours you know whether the AI is worth its price and what I would do first, even if that has no AI in it. No proposal yet? Bring a process or an idea. I advise you and help you along the way.",
+    "For companies where nobody has the time to check what a vendor promises. After two hours you know whether the AI is worth its price and what I would do first, even if that has no AI in it. No proposal yet? Bring your plan, a process or an idea. I advise you and help you along the way.",
   approachTitle: "How I approach AI",
   approach: [
     "This works for a group with hundreds of applications and for a company with a handful. The first step is small enough to run, measure and stop if it doesn't pay.",
@@ -224,7 +224,7 @@ const de: HomeContent = {
     },
   ],
   intro:
-    "Für Unternehmen, in denen gerade niemand Zeit hat, die Versprechen eines Anbieters zu prüfen. Nach zwei Stunden wissen Sie, ob die KI ihr Geld wert ist und womit ich anfangen würde. Auch wenn darin keine KI vorkommt. Noch kein Angebot? Dann bringen Sie einen Ablauf oder eine Idee mit. Ich berate Sie und helfe Ihnen auch bei der Umsetzung.",
+    "Für Unternehmen, in denen gerade niemand Zeit hat, die Versprechen eines Anbieters zu prüfen. Nach zwei Stunden wissen Sie, ob die KI ihr Geld wert ist und womit ich anfangen würde. Auch wenn darin keine KI vorkommt. Noch kein Angebot? Dann bringen Sie Ihren Plan, einen Ablauf oder eine Idee mit. Ich berate Sie und helfe Ihnen auch bei der Umsetzung.",
   approachTitle: "Wie ich an KI herangehe",
   approach: [
     "Das geht im Konzern mit Hunderten Anwendungen genauso wie im Betrieb mit einer Handvoll. Der erste Schritt ist klein genug, um ihn auszuprobieren, zu messen und wieder zu beenden, wenn er sich nicht rechnet.",
