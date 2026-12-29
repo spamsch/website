@@ -32,3 +32,9 @@ For several seasons I was on site with race crews, SAP sponsorship leads, and br
 - Sailors and coaches gain competitive insight from telemetry that used to vanish into the spray.
 
 Sailing may be unpredictable, but your data pipeline doesn’t have to be. By marrying disciplined architecture with on-the-water empathy, I helped SAP turn a niche spectator sport into a data-driven experience that keeps audiences hooked.
+
+## What It Taught Me About AI
+
+A GPS fix says where a boat is. It takes a model of wind, course and rules to say that the boat just made a clever move. That second part is why the domain model mattered so much here, and why I spent several seasons on site with race crews.
+
+AI projects stumble over the same gap. The data is there, the model is capable, and nobody has written down what the experts know. I look for those people early.

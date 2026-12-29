@@ -7,6 +7,7 @@ date: 2023-11-05
 order: 6
 tags:
   - project
+  - sap
 ---
 
 When a customer asked me to digitise industrial laundry logistics, the brief sounded deceptively simple: ingest every garment scan, keep customer analytics sub‑10 seconds, and do it on SAP Business Technology Platform. In practice that meant handling ~60 million RFID events every week, harmonising legacy ERP semantics, and proving a roadmap from MVP to SaaS.
@@ -38,3 +39,9 @@ When a customer asked me to digitise industrial laundry logistics, the brief sou
 ## What I Took Forward
 
 Large-scale IoT on SAP BTP works when you treat ingestion, storage, and documentation as one system. By baking governance and observability into the first release, I gave the customer a platform they can scale, repackage as SaaS, and hand over to operations with confidence. That blueprint has since become my default playbook for high-volume, compliance-heavy data platforms.
+
+## Why This Matters for AI
+
+Ask a model which garments are about to go missing and it will answer from the scans it has. If a gateway sent the same burst twice, the model learns from laundry that never existed.
+
+Dedupe, replay and one shared vocabulary were built here so that people could trust a dashboard. Forecasting and anomaly detection need exactly the same things. When a company tells me it wants AI on its operational data, this is the layer I ask to see first.

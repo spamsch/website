@@ -5,21 +5,35 @@ import {
   SITE_DESCRIPTION,
   SITE_URL,
   TWITTER_HANDLE,
+  OG_IMAGE_PATH,
+  OG_IMAGE_ALT,
+  getCanonicalUrl,
 } from "../config";
 
 export interface Props {
   title?: string;
   description?: string;
+  ogImagePath?: string;
+  ogImageAlt?: string;
+  // paths of the same page in each language
+  alternates?: Record<string, string>;
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  ogImagePath = OG_IMAGE_PATH,
+  ogImageAlt = OG_IMAGE_ALT,
+  alternates,
+} = Astro.props;
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 
 const { meta, og, twitter } = getPageMeta({
   title: title || SITE_TITLE,
   description: description || SITE_DESCRIPTION,
-  baseUrl: SITE_URL,
-  ogImageAbsoluteUrl: `${SITE_URL}/images/og.png`,
-  ogImageAltText: "My fancy website",
+  baseUrl: canonicalUrl,
+  ogImageAbsoluteUrl: new URL(ogImagePath, SITE_URL).toString(),
+  ogImageAltText: ogImageAlt,
   ogImageWidth: 1200,
   ogImageHeight: 630,
   siteOwnerTwitterHandle: TWITTER_HANDLE,
@@ -31,6 +45,14 @@ const { meta, og, twitter } = getPageMeta({
 <title>{meta.title}</title>
 <meta name="title" content={meta.title} />
 {meta.description && <meta name="description" content={meta.description} />}
+<link rel="canonical" href={canonicalUrl} />
+{
+  alternates &&
+    Object.entries(alternates).map(([lang, path]) => (
+      <link rel="alternate" hreflang={lang} href={getCanonicalUrl(path)} />
+    ))
+}
+{alternates && <link rel="alternate" hreflang="x-default" href={getCanonicalUrl(alternates.en)} />}
 
 <!-- Open Graph / Facebook -->
 {og.title && <meta property="og:title" content={og.title} />}

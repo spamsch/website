@@ -50,7 +50,6 @@ Building an eJet surfboard wasn’t a software project with hardware on the side
 ## Hands‑On Contributions That Mattered
 
 - Designed device and cloud data models, telemetry schemas, and OTA manifests; implemented core ingestion and tenancy‑aware APIs.
-- Stood up CI/CD, environment promotion, and infrastructure blueprints so new regions/tenants could be brought online with confidence.
 - Stood up CI/CD, environment promotion, and infrastructure blueprints so new regions/tenants could be brought online with confidence; delivered mobile apps via Amplify.
 - Partnered with product and operations to convert field feedback into changes in rules engines, dashboards, and service procedures.
 
@@ -63,3 +62,9 @@ Building an eJet surfboard wasn’t a software project with hardware on the side
 ## Why It Matters
 
 This project proved that hardware and cloud don’t have to be siloed. When you treat telemetry, rentals, charging, and compliance as one product, you can move fast without gambling on safety or regulatory resets. The playbook from eJet is the same one I apply to SaaS‑grade IoT platforms: secure by default, observable, multi‑tenant, and ready for production at scale.
+
+## What a Machine Like This Teaches You About AI
+
+A board pulling 8 kW with a person standing on it makes you precise about who is allowed to decide what. The rental flow and the safety states are explicit state machines, and nothing gets to improvise around a FAULT.
+
+That is how I would add AI to any physical product. Let a model read the telemetry and suggest that a battery pack needs service. Keep the decision to cut power in code that behaves the same way every time. The telemetry pipeline gives the model something to learn from, and the state machine limits what it can do with it.

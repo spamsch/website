@@ -34,3 +34,9 @@ Before "privacy-first" became a marketing trope, Brainrepublic committed to it i
 ## Outcome
 
 Brainrepublic launched as a polished, trustworthy streaming portal that felt effortless for hosts and safe for viewers. More importantly, it gave the founders a platform ready for white-label deals and future mobile expansion because the architecture led with principles, not hacks.
+
+## The Same Question, Now With AI
+
+"What do we store, and does it identify anyone?" shaped every part of this project. It is also my first question when a company wants to send its documents to a language model. The answers look familiar too: strip personal data before it leaves the building, keep credentials short-lived, and measure the system without watching the people who use it.
+
+Here, privacy was a product constraint that the architecture had to meet. AI projects should treat it the same way, because retrofitting it after a pilot is expensive.

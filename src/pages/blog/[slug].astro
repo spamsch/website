@@ -1,4 +1,5 @@
 ---
+import LanguageRedirect from "../../components/LanguageRedirect.astro";
 import { readOne, readAll } from "@local/shared/markdoc/read";
 import { blog } from "@local/shared/markdoc/frontmatter.schema";
 import Renderer from "../../components/Renderer.astro";
@@ -27,6 +28,17 @@ if (typeof slug !== "string") {
   throw Error(`slug should be string. Received: ${slug}`);
 }
 
+// posts with a German translation have a file of the same name in content/blog-de
+const translations = await readAll({
+  directory: "blog-de",
+  frontmatterSchema: blog,
+});
+const alternates = translations.some(
+  (post) => post.slug === slug && post.frontmatter.draft !== true
+)
+  ? { en: `/blog/${slug}/`, de: `/de/blog/${slug}/` }
+  : undefined;
+
 const { content, frontmatter } = await readOne({
   directory: "blog",
   slug,
@@ -39,13 +51,15 @@ const ogImageAbsoluteUrl =
     : undefined;
 ---
 
-<ContentLayout title={frontmatter.title} date={frontmatter.date} tags={frontmatter.tags}>
+<ContentLayout title={frontmatter.title} date={frontmatter.date} tags={frontmatter.tags} alternates={alternates}>
+  {alternates && <LanguageRedirect germanPath={alternates.de} slot="meta" />}
   <BlogPostMeta
     title={frontmatter.title}
     description={frontmatter.external ? undefined : frontmatter.description}
     publishDate={frontmatter.date.toISOString()}
     pagePath={`/blog/${slug}`}
     ogImageAbsoluteUrl={ogImageAbsoluteUrl}
+    alternates={alternates}
     slot="meta"
   />
   <Renderer content={content} slot="content" />

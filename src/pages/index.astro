@@ -1,13 +1,24 @@
 ---
 import PageMeta from "../components/PageMeta.astro";
 import PageLayout from "../layouts/PageLayout.astro";
+import LanguageRedirect from "../components/LanguageRedirect.astro";
 import Intro from "../components/Intro.astro";
-import { SITE_TITLE } from "../config";
+import { home } from "../i18n/home";
+
+const t = home.en;
 ---
 
-<PageLayout>
-  <PageMeta title={`${SITE_TITLE} | Cloud Architect & Tech Product Strategist`} slot="meta" />
+<PageLayout lang="en" wide>
+  <LanguageRedirect germanPath="/de/" slot="meta" />
+  <PageMeta
+    title={t.metaTitle}
+    description={t.metaDescription}
+    ogImagePath={t.ogImagePath}
+    ogImageAlt={t.ogImageAlt}
+    alternates={{ en: "/", de: "/de/" }}
+    slot="meta"
+  />
   <Fragment slot="main">
-    <Intro />
+    <Intro lang="en" />
   </Fragment>
 </PageLayout>

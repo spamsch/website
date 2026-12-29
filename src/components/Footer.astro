@@ -1,15 +1,29 @@
 ---
+import type { Lang } from "../i18n/home";
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const isGerman = lang === "de";
 ---
 
 <footer class="text-sm leading-[1.75] mt-4">
   <div>
-    This blog is built with Astro and hosted on Netlify. Wording shaped by Claude and Gemini.
+    {isGerman
+      ? "Diese Seite ist mit Astro gebaut und liegt bei Netlify. An den Texten haben Claude und Gemini mitgearbeitet."
+      : "This blog is built with Astro and hosted on Netlify. Wording shaped by Claude and Gemini."}
   </div>
 </footer>
 <div class="mt-2 mb-5 text-center">
-  <a href="/imprint" class="text-gray-600 dark:text-gray-400 hover:text-primary-main transition-colors">Imprint</a>
+  <a href="/imprint" class="text-gray-600 dark:text-gray-400 hover:text-primary-main transition-colors">{isGerman ? "Impressum" : "Imprint"}</a>
   <span class="text-gray-400 dark:text-gray-600 mx-2">·</span>
-  <a href="/ai" class="text-gray-600 dark:text-gray-400 hover:text-primary-main transition-colors">AI</a>
+  <a href="/ai" class="text-gray-600 dark:text-gray-400 hover:text-primary-main transition-colors">{isGerman ? "Wie ich KI nutze" : "How I use AI"}</a>
+  <span class="text-gray-400 dark:text-gray-600 mx-2">·</span>
+  <a href="https://www.linkedin.com/in/simon-pamies/" class="text-gray-600 dark:text-gray-400 hover:text-primary-main transition-colors">LinkedIn</a>
+  <span class="text-gray-400 dark:text-gray-600 mx-2">·</span>
+  <a href="https://github.com/spamsch" class="text-gray-600 dark:text-gray-400 hover:text-primary-main transition-colors">GitHub</a>
 </div>
 
 <style>

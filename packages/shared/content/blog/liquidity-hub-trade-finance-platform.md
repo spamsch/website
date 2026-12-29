@@ -7,6 +7,7 @@ date: 2024-06-10
 order: 3
 tags:
   - project
+  - sap
 ---
 
 This project digitises trade finance for funders, trustees, and corporates. It’s part factoring engine, part treasury cockpit, and part compliance machine. My job as Cloud Development Architect was to architect every layer—approuters, Spring services, HANA schemas, integration paths, and operations—so every invoice, funding note, and audit trail lived in a platform stakeholders could trust. That required deep knowledge of SAP BTP primitives, from XSUAA and destinations to HANA Cloud sizing, to make the whole stack predictable under audit pressure.
@@ -33,3 +34,9 @@ This project digitises trade finance for funders, trustees, and corporates. It�
 ## Takeaway
 
 Enterprise fintech is a trust business. By marrying SAP BTP services with disciplined engineering practices, I delivered a platform where auditors, funders, and developers can work together without friction. This project is proof that cloud agility and regulated environments aren’t mutually exclusive.
+
+## Where AI Would Fit, and Where It Wouldn't
+
+This was not an AI project, but it is the kind of system companies now want to add AI to. I'd happily let a model read an incoming invoice, compare it with the eligibility rules and propose a decision. I would not let it release money.
+
+The platform already has the right place to draw that line. Every transition has a role that is allowed to make it and leaves evidence behind. An AI proposal becomes one more step with a name, a log entry and a person who signs. Without that structure, adding a model to a finance process means asking an auditor to trust a guess.

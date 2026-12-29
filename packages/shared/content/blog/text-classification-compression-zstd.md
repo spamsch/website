@@ -1,9 +1,9 @@
 ---
-title: "Text Classification Without ML: When Compression Beats Logistic Regression"
-description: "Python 3.14's new zstd module enables a text classifier that matches TF-IDF accuracy at 6x the speed—no training, no feature engineering, no sklearn."
+title: "Compression as a Text Classifier: Within a Point of Logistic Regression"
+description: "Max Halford's zstd classifier for Python 3.14 reaches 91% accuracy against 91.8% for TF-IDF and logistic regression, with nothing beyond the standard library. Where that is good enough, and where it isn't."
 draft: false
 external: false
-date: 2025-12-15
+date: 2026-02-12
 order: 1
 tags:
   - musing
@@ -11,9 +11,11 @@ tags:
   - opinion
 ---
 
-A compression algorithm just matched a trained logistic regression classifier at 91% accuracy—and ran 6x faster.
+A compression algorithm just came within a point of a logistic regression classifier, 91.0% against 91.8%, in a sixth of the time.
 
-No feature engineering. No vectorization. No model training. Just a dictionary-based compressor measuring how well new text "fits" each category's patterns.
+The classifier and the benchmark are Max Halford's, from his article [Text classification with Python 3.14's zstd module](https://maxhalford.github.io/blog/text-classification-zstd/). Read it for the code. What follows is how the method works and where I would use it.
+
+No feature engineering. No vectorization. No gradients. Just a dictionary-based compressor measuring how well new text "fits" each category's patterns.
 
 If that sounds too simple to be real, the information theory behind it has been solid for decades. What changed is that Python 3.14 ships a `compression.zstd` module that makes this approach practical for the first time.
 
@@ -30,14 +32,14 @@ Here's how that becomes a classifier:
 
 Why does this work? A compressor trained on sports articles has learned patterns like "goal," "match," "season," "tournament." When it encounters a new sports article, it compresses efficiently because those patterns are already in its dictionary. Feed it a medical paper, and the compression is poor—the patterns don't match.
 
-This is not a theoretical curiosity. On the 20 newsgroups dataset (3,387 documents across 4 categories), the zstd classifier hit **91% accuracy in 1.9 seconds**. A TF-IDF + logistic regression pipeline on the same data scored 91.8% in 12 seconds.
+This is not a theoretical curiosity. On the 20 newsgroups dataset (3,387 documents across 4 categories), Halford's zstd classifier hit **91% accuracy in 1.9 seconds**. His TF-IDF + logistic regression baseline scored 91.8% in 12 seconds. Both learn as the documents arrive, and the baseline is retrained from scratch every 100 documents, which accounts for much of its time. Train it once and the gap would shrink.
 
 ## Why Zstd Specifically?
 
 Not every compression algorithm is suited for this. Gzip and LZW don't expose the right APIs for incremental dictionary management. Zstd does:
 
-- **Dictionary training**: Feed it category-specific text and it builds an optimized compression dictionary
-- **Incremental compression**: Maintain internal state across documents without rebuilding from scratch
+- **Raw dictionaries**: Category-specific text can serve directly as the compression dictionary
+- **Incremental compression**: Feed it data in chunks and it keeps its internal state
 - **Fast dictionary rebuilds**: Reconstructing a compressor takes tens of microseconds, making frequent updates feasible
 - **Tunable compression levels**: Range 1–22, letting you trade accuracy for speed depending on your workload
 
@@ -59,15 +61,15 @@ Three parameters control behavior:
 |---|---|---|
 | **Window size** | 1 MB | Larger buffers learn more patterns but use more memory |
 | **Compression level** | 3 | Higher levels (up to 22) improve accuracy at computational cost |
-| **Rebuild frequency** | Every 100 samples | More frequent rebuilds track distribution shifts; less frequent ones save CPU |
+| **Rebuild frequency** | Every 5 samples | More frequent rebuilds track distribution shifts; less frequent ones save CPU |
 
-No hyperparameter search needed. The defaults work well out of the box.
+These are the defaults in Halford's code, and they produced the result above.
 
 ## Where This Gets Interesting
 
 The compression approach has properties that traditional ML pipelines don't:
 
-**Streaming-native.** The classifier updates incrementally. New documents flow in, buffers adjust, compressors rebuild. There's no batch retraining step. For applications where text categories evolve over time—support tickets, content moderation, log classification—this is a significant operational advantage.
+**Streaming-native.** The classifier updates incrementally. New documents flow in, buffers adjust, compressors rebuild. There's no batch retraining step, only a compressor rebuild that takes microseconds. For applications where text categories evolve over time—support tickets, content moderation, log classification—this is a significant operational advantage.
 
 **Language-agnostic.** The compressor doesn't care about tokenization, stop words, or stemming. It learns byte-level patterns. Switch from English to German or Japanese and the approach still works without changing a single line of code. Try that with a TF-IDF pipeline.
 
@@ -90,7 +92,7 @@ For well-scoped problems—routing support tickets, classifying log lines, filte
 
 This is a recurring theme in production AI: **the best solution is often the simplest one that meets your accuracy threshold.**
 
-We've seen it with BERT-family encoders still dominating HuggingFace downloads over LLMs. We've seen it with hybrid search outperforming pure vector retrieval. And now we're seeing it with a compression algorithm matching a trained classifier at a fraction of the complexity.
+We've seen it with BERT-family encoders still dominating HuggingFace downloads over LLMs. We've seen it with hybrid search outperforming pure vector retrieval. And now we're seeing it with a compression algorithm coming within a point of logistic regression at a fraction of the complexity.
 
 The instinct to reach for the most sophisticated tool—fine-tuned transformers, complex ML pipelines, managed AI services—often introduces operational overhead that isn't justified by marginal accuracy gains.
 

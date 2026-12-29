@@ -1,0 +1,65 @@
+---
+import type { Lang } from "../i18n/home";
+
+export interface Props {
+  lang: Lang;
+  // paths of the current page in each language
+  alternates: Record<Lang, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const languages: { code: Lang; name: string }[] = [
+  { code: "en", name: "English" },
+  { code: "de", name: "Deutsch" },
+];
+---
+
+<nav
+  aria-label={lang === "de" ? "Sprache" : "Language"}
+  class="flex items-center gap-1 rounded-full border border-text-muted py-1 pl-2 pr-1 text-sm font-semibold text-text-bold"
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    width="18"
+    height="18"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+  >
+    <circle cx="12" cy="12" r="9.5"></circle>
+    <path d="M2.5 12h19M12 2.5c3 2.6 4.4 5.8 4.4 9.5s-1.4 6.900-4.400 9.500c-3-2.600-4.400-5.800-4.400-9.500S9 5.100 12 2.500z"></path>
+  </svg>
+  {
+    languages.map(({ code, name }) => (
+      <a
+        href={alternates[code]}
+        lang={code}
+        hreflang={code}
+        data-language={code}
+        title={name}
+        aria-label={name}
+        aria-current={code === lang ? "true" : undefined}
+        class:list={[
+          "unset rounded-full px-2 leading-6",
+          code === lang
+            ? "bg-primary-main text-bg-body"
+            : "hover:text-text-link",
+        ]}
+      >
+        {code.toUpperCase()}
+      </a>
+    ))
+  }
+</nav>
+
+<script is:inline>
+  // remember the choice, see LanguageRedirect.astro
+  document.querySelectorAll("a[data-language]").forEach((link) =>
+    link.addEventListener("click", () => {
+      try {
+        localStorage.setItem("language", link.dataset.language);
+      } catch (e) {}
+    })
+  );
+</script>

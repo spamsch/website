@@ -6,6 +6,9 @@ import {
   SITE_URL,
   TWITTER_HANDLE,
   MY_NAME,
+  OG_IMAGE_PATH,
+  OG_IMAGE_ALT,
+  getCanonicalUrl,
 } from "../config";
 
 export interface Props {
@@ -17,6 +20,8 @@ export interface Props {
   ogImageAltText?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
+  // paths of the same post in each language
+  alternates?: Record<string, string>;
 }
 
 const {
@@ -28,18 +33,29 @@ const {
   ogImageAltText,
   ogImageWidth,
   ogImageHeight,
+  alternates,
 } = Astro.props;
+
+const canonicalUrl = pagePath ? getCanonicalUrl(pagePath) : undefined;
+// posts without their own image share the site-wide one
+const defaultOgImage = {
+  ogImageAbsoluteUrl: new URL(OG_IMAGE_PATH, SITE_URL).toString(),
+  ogImageAltText: OG_IMAGE_ALT,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+};
+const ogImage = ogImageAbsoluteUrl
+  ? { ogImageAbsoluteUrl, ogImageAltText, ogImageWidth, ogImageHeight }
+  : defaultOgImage;
 
 const { meta, og, twitter } = getBlogPostMeta({
   title: title || SITE_TITLE,
   description: description || SITE_DESCRIPTION,
-  pageUrl: pagePath ? new URL(pagePath, SITE_URL).toString() : undefined,
+  pageUrl: canonicalUrl,
+  canonicalUrl,
   authorName: MY_NAME,
   publishDate,
-  ogImageAbsoluteUrl,
-  ogImageAltText,
-  ogImageWidth,
-  ogImageHeight,
+  ...ogImage,
   siteOwnerTwitterHandle: TWITTER_HANDLE,
   contentAuthorTwitterHandle: TWITTER_HANDLE,
 });
@@ -50,6 +66,13 @@ const { meta, og, twitter } = getBlogPostMeta({
 <meta name="title" content={meta.title} />
 {meta.description && <meta name="description" content={meta.description} />}
 {meta.canonicalUrl && <link rel="canonical" href={meta.canonicalUrl} />}
+{
+  alternates &&
+    Object.entries(alternates).map(([lang, path]) => (
+      <link rel="alternate" hreflang={lang} href={getCanonicalUrl(path)} />
+    ))
+}
+{alternates && <link rel="alternate" hreflang="x-default" href={getCanonicalUrl(alternates.en)} />}
 
 <!-- Open Graph / Facebook -->
 {og.title && <meta property="og:title" content={og.title} />}

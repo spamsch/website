@@ -12,8 +12,8 @@
 
     /* light theme */
     .theme-sleek {
-        /* Tailwind orange-500 #f97316 */
-        --color-primary-main: 249 115 22;
+        /* Tailwind orange-700 #c2410c, readable on white */
+        --color-primary-main: 194 65 12;
 
         /* Tailwind gray-700 #374151 */
         --color-text-body: 55 65 81;
@@ -23,8 +23,8 @@
         --color-text-bold: 55 65 81;
         /* Tailwind gray-500 #6b7280 */
         --color-text-muted: 107 114 128;
-        /* Tailwind orange-500 #f97316 */
-        --color-text-link: 249 115 22;
+        /* Tailwind orange-700 #c2410c, readable on white */
+        --color-text-link: 194 65 12;
         /* black */
         --color-text-code: 0 0 0;
         /* black */
@@ -315,6 +315,16 @@
         color: #fff;
     }
 
+    /* the tag hues are too pale for text on white */
+    .theme-sleek:not(.dark) .tag-pill:not(.active) {
+        color: rgb(var(--color-text-body));
+    }
+
+    .theme-sleek:not(.dark) .tag-pill.active {
+        background-color: rgb(var(--color-primary-main));
+        border-color: rgb(var(--color-primary-main));
+    }
+
     .blog-tags-line {
         font-size: 0.65rem;
         letter-spacing: 0.08em;
@@ -375,4 +385,19 @@
     }
 
     /* ------ REUSABLE UTILS - END ------ */
+}
+
+@layer components {
+    .button {
+        display: inline-block;
+        padding: 0.65rem 1.25rem;
+        border-radius: 0.4rem;
+        font-weight: 700;
+        background: rgb(var(--color-primary-main));
+        color: rgb(var(--color-bg-body));
+    }
+
+    .button:hover {
+        background: rgb(var(--color-text-heading));
+    }
 }

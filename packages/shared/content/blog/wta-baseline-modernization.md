@@ -37,3 +37,9 @@ Baseline sits at the heart of the WTA tour. Acceptance lists, prize money, ranki
 ## Lessons Worth Sharing
 
 Replacing mission-critical systems is as much about governance as code. By pairing containerised services with relentless communication, I delivered a modern platform end-to-end without missing a single tournament deadline. Today Baseline is a foundation the WTA can evolve instead of a liability they tiptoe around.
+
+## Knowing Where AI Doesn't Belong
+
+Rankings are rules. Give the system the same results twice and it has to produce the same list twice, because a player's place in the next tournament depends on it. I would keep a language model far away from that calculation.
+
+Around it, there is plenty of room: explaining a ranking change in plain words, finding the odd record in a reconciliation, drafting the answer to a player's question. Telling those two kinds of work apart is half of what an architect does on an AI project. The other half is what we did here, getting decades of data out of an old system in a state you can rely on.

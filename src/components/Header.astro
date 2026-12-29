@@ -1,6 +1,18 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
 import DarkModeToggle from "./DarkModeToggle.astro";
+import LanguageSwitch from "./LanguageSwitch.astro";
+import type { Lang } from "../i18n/home";
+
+export interface Props {
+  lang?: Lang;
+  // only pages that exist in both languages set this; others link to the homepages
+  alternates?: Record<Lang, string>;
+}
+
+const { lang = "en", alternates = { en: "/", de: "/de/" } } = Astro.props;
+const isGerman = lang === "de";
+const home = isGerman ? "/de" : "/";
 ---
 
 <header>
@@ -8,42 +20,18 @@ import DarkModeToggle from "./DarkModeToggle.astro";
     class="unset absolute z-10 left-[50%] -top-[100rem] translate-x-[-50%] bg-white text-black px-8 py-2 focus:top-[initial]"
     href="#main"
   >
-    Skip to content
+    {isGerman ? "Zum Inhalt springen" : "Skip to content"}
   </a>
   <nav class="justify-self-start">
     <section class="text-text-bold">
-      <ul class="unset flex gap-4 [&>li]:p-0">
-        <li><HeaderLink href="/">About</HeaderLink></li>
-        <li><HeaderLink href="/blog">Work</HeaderLink></li>
+      <ul class="unset flex flex-wrap gap-x-5 gap-y-1 py-3 [&>li]:p-0">
+        <li><HeaderLink href={home} class="font-bold">Simon Pamies</HeaderLink></li>
+        <li><HeaderLink href={isGerman ? "/de/#ai-integration" : "/#ai-integration"}>{isGerman ? "KI-Integration" : "AI integration"}</HeaderLink></li>
+        <li><HeaderLink href="/blog">{isGerman ? "Projekte & Texte" : "Work & writing"}</HeaderLink></li>
       </ul>
     </section>
   </nav>
-  <div
-    class="max-[375px]:hidden justify-self-end py-2 flex items-center content-center text-text-bold"
-  >
-    <a
-      class="unset text-xl ml-4 hover:text-text-link"
-      href="https://github.com/spamsch"
-      target="_blank"
-    >
-      <i
-        class="fa-brands fa-github"
-        aria-hidden="true"
-        title="Simon on GitHub"></i>
-      <span class="fa-sr-only">Simon on GitHub</span>
-    </a>
-    <a
-      class="unset text-xl ml-4 hover:text-text-link"
-      href="https://www.linkedin.com/in/simon-pamies/"
-      target="_blank"
-    >
-      <i
-        class="fa-brands fa-linkedin"
-        aria-hidden="true"
-        title="Simon on LinkedIn"></i>
-      <span class="fa-sr-only">Simon on LinkedIn</span>
-    </a>
-  </div>
+  <LanguageSwitch lang={lang} alternates={alternates} />
   <DarkModeToggle />
 </header>
 <style>
@@ -51,9 +39,19 @@ import DarkModeToggle from "./DarkModeToggle.astro";
     grid-area: header;
     display: grid;
     align-items: center;
-    grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(
-        0,
-        max-content
-      );
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+  }
+  /* on phones the menu gets its own row below the switches */
+  @media (max-width: 639px) {
+    header {
+      padding-top: 0.75rem;
+    }
+    header > nav:first-of-type {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+    header > :global(nav[aria-label]) {
+      grid-column: 2;
+    }
   }
 </style>

@@ -5,12 +5,12 @@ import { SITE_TITLE } from "../config";
 ---
 
 <PageLayout>
-  <PageMeta title={`AI | ${SITE_TITLE}`} slot="meta" />
+  <PageMeta title={`How I use AI on this site | ${SITE_TITLE}`} slot="meta" />
   <Fragment slot="main">
     <section class="mb-8">
-      <h1 class="font-extrabold text-5xl md:text-6xl tracking-tight pt-4 pb-8 overflow-hidden">
+      <h1 class="font-extrabold text-4xl md:text-5xl tracking-tight pt-4 pb-8 overflow-hidden">
         <span class="bg-gradient-to-br from-[#fb923c] via-[#f97316] to-[#ea580c] dark:from-primary-main dark:via-primary-main dark:to-primary-main bg-clip-text text-transparent">
-          AI
+          How I use AI on this site
         </span>
       </h1>
 
@@ -22,9 +22,13 @@ import { SITE_TITLE } from "../config";
         <div>
           <h2 class="text-xl font-semibold mb-3 text-text-bold">Content authorship</h2>
           <p>
-            All articles, blog posts, and opinions on this site are written by me, Simon Pamies.
-            The ideas, positions, and arguments are my own, shaped by experience shipping production systems
-            in cloud architecture, AI/ML, and enterprise software.
+            I choose the subjects, the positions are mine, and I answer for every sentence here.
+            I don't type every sentence myself. Claude and Gemini have helped with the wording across the site.
+          </p>
+          <p>
+            In some places AI did more than that. Claude drafted the article about Mercedes-Benz PLM.AI, the closing
+            sections about AI in eight of the project reports, the text on the homepage and the German translations,
+            all from my notes, instructions and earlier articles.
           </p>
         </div>
 
@@ -34,7 +38,7 @@ import { SITE_TITLE } from "../config";
             I use AI tools as part of my workflow. Specifically:
           </p>
           <ul>
-            <li><strong>Writing assistance:</strong> I may use LLMs to help with grammar, phrasing, and structure. The substance and direction of every piece is mine.</li>
+            <li><strong>Writing assistance:</strong> LLMs help me with grammar, phrasing and structure, and some texts start as an AI draft. The ones named above did.</li>
             <li><strong>Code:</strong> I use AI-assisted coding tools for development tasks like refactoring, boilerplate, and exploration. All code is reviewed and understood before it ships.</li>
             <li><strong>Research:</strong> I use AI tools to search, summarize, and cross-reference sources. I verify claims before publishing.</li>
           </ul>
@@ -43,7 +47,7 @@ import { SITE_TITLE } from "../config";
         <div>
           <h2 class="text-xl font-semibold mb-3 text-text-bold">What I don't do</h2>
           <ul>
-            <li>I don't publish AI-generated content without substantial human review and editing.</li>
+            <li>I don't publish an AI draft before I have read it, corrected it and agree with it.</li>
             <li>I don't use AI to fabricate quotes, data, or sources.</li>
             <li>I don't use AI to generate opinions I don't hold.</li>
           </ul>

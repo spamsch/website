@@ -13,16 +13,19 @@ import ThemeScript from "./ThemeScript.astro";
 import Favicon from "./Favicon.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import type { Lang } from "../i18n/home";
 
 export interface Props {
   title: string;
   date: Date;
   tags?: string[];
+  lang?: Lang;
+  alternates?: Record<Lang, string>;
 }
 
-const { title, date, tags = [] } = Astro.props;
+const { title, date, tags = [], lang = "en", alternates } = Astro.props;
 const dateObj = new Date(date);
-const formattedDate = dateObj.toLocaleDateString("en-us", {
+const formattedDate = dateObj.toLocaleDateString(lang === "de" ? "de-DE" : "en-us", {
   year: "numeric",
   month: "short",
   day: "numeric",
@@ -31,7 +34,7 @@ const isoDate = dateObj.toISOString();
 ---
 
 <!DOCTYPE html>
-<html class="theme-sleek" lang="en">
+<html class="theme-sleek" lang={lang}>
   <head>
     <!-- Global Metadata -->
     <meta charset="utf-8" />
@@ -48,7 +51,7 @@ const isoDate = dateObj.toISOString();
   <body
     class="min-h-screen max-w-3xl mx-auto px-6 sm:px-8"
   >
-    <Header />
+    <Header lang={lang} alternates={alternates} />
     <main id="main">
       <section class="blog-post prose max-w-none prose-sleek">
         <h1 class="m-0 mb-[2em]">{title}</h1>
@@ -67,7 +70,7 @@ const isoDate = dateObj.toISOString();
         <slot name="content" />
       </section>
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <style>
       body {
         display: grid;
@@ -75,7 +78,7 @@ const isoDate = dateObj.toISOString();
           "header"
           "main"
           "footer";
-        grid-template-rows: 5rem minmax(0, 1fr) 5rem;
+        grid-template-rows: minmax(5rem, auto) minmax(0, 1fr) 5rem;
         grid-template-columns: minmax(0, 1fr);
       }
       main {

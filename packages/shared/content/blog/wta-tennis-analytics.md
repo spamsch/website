@@ -19,7 +19,7 @@ The WTA needed more than box scores—they needed a platform that turns raw matc
 
 ## Predictive Intelligence
 
-I layered probabilistic modelling on top of the telemetry so we could project Finals qualification scenarios. Future schedules, points at stake, and player form feed interactive leaderboards like the Race to Shenzhen, giving media teams and fans a dynamic view of what’s at stake.
+I layered probabilistic modelling on top of the telemetry so we could project Finals qualification scenarios. Future schedules, points at stake, and player form feed interactive leaderboards for the race to the WTA Finals, giving media teams and fans a dynamic view of what’s at stake.
 
 ## Why It Matters On and Off Court
 
@@ -30,3 +30,9 @@ Coaching staffs plan with confidence because they see the same insights fans do.
 I coordinated engineers, designers, and WTA stakeholders through short feedback loops, transparent documentation, and data-quality sign-offs before every release. That cadence turned a wish list into a production system that continuously publishes trustworthy content and fuels fan engagement.
 
 Great tennis deserves great data. This platform proves you can honour the sport’s rhythm while amplifying the stories that keep audiences coming back.
+
+## What Prediction Needs From the Rest of the System
+
+A projection is worth arguing about only if everyone is looking at the same numbers. Broadcast, web and internal tools all read match state from one authoritative source, and the forecasts were built on top of it.
+
+I hold AI projects to the same standard. Show how likely something is, show what it is based on, and make sure the person reading it can find the match behind the number.

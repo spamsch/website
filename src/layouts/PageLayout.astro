@@ -15,10 +15,19 @@ import ThemeScript from "./ThemeScript.astro";
 import Favicon from "./Favicon.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import type { Lang } from "../i18n/home";
+
+export interface Props {
+  lang?: Lang;
+  // the homepage needs room for its diagram
+  wide?: boolean;
+}
+
+const { lang = "en", wide = false } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html class="theme-sleek" lang="en">
+<html class="theme-sleek" lang={lang}>
   <head>
     <!-- Global Metadata -->
     <meta charset="utf-8" />
@@ -33,13 +42,13 @@ import Footer from "../components/Footer.astro";
   </head>
 
   <body
-    class="min-h-screen max-w-3xl mx-auto px-6 sm:px-8"
+    class:list={["min-h-screen mx-auto px-6 sm:px-8", wide ? "max-w-5xl" : "max-w-3xl"]}
   >
-    <Header />
+    <Header lang={lang} />
     <main id="main">
       <slot name="main" />
     </main>
-    <Footer />
+    <Footer lang={lang} />
     <style>
       body {
         display: grid;
@@ -47,7 +56,7 @@ import Footer from "../components/Footer.astro";
           "header"
           "main"
           "footer";
-        grid-template-rows: 5rem minmax(0, 1fr) 5rem;
+        grid-template-rows: minmax(5rem, auto) minmax(0, 1fr) 5rem;
         grid-template-columns: minmax(0, 1fr);
       }
       main {

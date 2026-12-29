@@ -11,3 +11,10 @@
   [headers.values]
     Access-Control-Allow-Origin = "*"
     Content-Type = "application/json"
+
+# Send the default Netlify address to the real domain
+[[redirects]]
+  from = "https://simon-website.netlify.app/*"
+  to = "https://simon.pamies.de/:splat"
+  status = 301
+  force = true

@@ -1,0 +1,30 @@
+---
+/*
+  Goes in the <head> of English pages that have a German version.
+  A language picked in LanguageSwitch wins, then the browser's language order decides.
+  German pages never redirect, so a direct link to them always works.
+*/
+export interface Props {
+  germanPath: string;
+}
+
+const { germanPath } = Astro.props;
+---
+
+<script is:inline define:vars={{ germanPath }}>
+  (() => {
+    let chosen = null;
+    try {
+      chosen = localStorage.getItem("language");
+    } catch (e) {
+      // storage is blocked: a click on EN could not be remembered, so stay here
+      return;
+    }
+    const preferred = (navigator.languages || [navigator.language])
+      .map((language) => language.slice(0, 2).toLowerCase())
+      .find((language) => language === "de" || language === "en");
+    if ((chosen || preferred) === "de") {
+      location.replace(germanPath + location.search + location.hash);
+    }
+  })();
+</script>
