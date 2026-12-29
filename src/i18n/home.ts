@@ -56,16 +56,17 @@ const TENNIS = "/blog/wta-baseline-modernization";
 const SAILING = "/blog/sap-sailing-analytics";
 const FINANCE = "/blog/liquidity-hub-trade-finance-platform";
 const VECTOR = "/blog/vector-search-reality-check";
+const OFFER_CHECK_DE = "/de/blog/ki-angebot-pruefen";
 const CLEAN_CORE = "/blog/sap-clean-core-reality-check";
 
 const en: HomeContent = {
-  metaTitle: "Simon Pamies | AI Integration and Cloud Architecture",
+  metaTitle: "AI advice before you sign | Simon Pamies",
   metaDescription:
-    "I connect AI to the systems your business runs on. Cloud architect with 20+ years in software, from SAP and connected devices to machine learning.",
+    "I check your AI proposal before you sign: two hours, 240 euros flat plus VAT, one page in writing. AI advisor and cloud architect in Gütersloh, Germany.",
   ogImagePath: "/images/og.png",
-  ogImageAlt: "Simon Pamies: I connect AI to the systems your business runs on.",
-  headline: "Two hours, and you know whether AI is worth it for the job you have in mind.",
-  clients: "Simon Pamies, cloud architect. 20+ years in software, hardware and data.",
+  ogImageAlt: "Simon Pamies: I check your AI proposal before you sign.",
+  headline: "I check your AI proposal before you sign.",
+  clients: "Simon Pamies, AI advisor and cloud architect. 20+ years in software, hardware and data.",
   referencesTitle: "Companies I work for, or have worked for",
   references: [
     { name: "Mercedes-Benz", href: MERCEDES },
@@ -78,6 +79,12 @@ const en: HomeContent = {
   proofColumns: ["What comes in", "What the AI does", "What a person decides"],
   noAi: "No AI needed",
   proof: [
+    {
+      title: "Support tickets",
+      label: "Proposal reviewed",
+      input: "A form with one big text box, and an offer for a language model to sort the result",
+      ai: "I read the tickets. Three fields and a dropdown later, far fewer landed with the wrong team.",
+    },
     {
       title: "A medical practice",
       label: "In use",
@@ -104,59 +111,45 @@ const en: HomeContent = {
       person: "An analyst confirms or corrects it",
       note: "Fixed rules couldn't cope with these emails. The same pattern fits orders that arrive as PDFs.",
     },
-    {
-      title: "Support tickets",
-      label: "Proposal reviewed",
-      input: "A form with one big text box, and an offer for a language model to sort the result",
-      ai: "I read the tickets. Three fields and a dropdown later, far fewer landed with the wrong team.",
-    },
   ],
   intro:
-    "Bring one process, one idea or one offer a vendor has sent you. I look at how the work gets done today and tell you what I would do first, even if that has no AI in it.",
+    "For companies with an ERP and nobody in IT who has time for this. After two hours you know whether the AI is worth its price and what I would do first, even if that has no AI in it. No proposal yet? Bring a process or an idea.",
   approachTitle: "How I approach AI",
   approach: [
-    "This works for a group with hundreds of applications and for a company with one ERP and nobody in IT to spare. The first step is small enough to run, measure and stop if it doesn't pay.",
+    "This works for a group with hundreds of applications and for a company with one ERP. The first step is small enough to run, measure and stop if it doesn't pay.",
     "Finance, shipping, laundry, tennis, cars: the businesses have little in common, and the questions keep coming back. Which system is right? Who is allowed to decide? What does a mistake cost? I look for the simplest thing that answers them, and I count the time people spend checking the result as part of the price.",
   ],
   helpTitle: "Where I can help",
   help: [
     {
-      title: "You're about to spend money on AI.",
-      text: "I read the proposal, look at your actual data and compare it with simpler ways of doing the job. Then we define a test that tells you whether the investment makes sense.",
+      title: "A vendor wants to sell you AI.",
+      text: "I read the proposal, look at your actual data and compare it with simpler ways of doing the job. Then we define a test the vendor has to pass before you pay the full price.",
     },
     {
       title: "Your AI pilot has to work with real business data.",
-      text: "If your assistant quotes last year's price, I want to see which price list it found. I design where it gets its information (RAG) and when a person has to approve.",
+      text: "If your assistant quotes last year's price, I want to see which price list it found. I define where it gets its information and when a person has to approve.",
     },
     {
       title: "Your data has to stay in the building.",
-      text: "Then the AI moves in with it. Local AI means open-weight models such as Qwen or Mistral, running on your own hardware. I have set this up in a medical practice.",
+      text: "Then the AI moves in with it. It can run on your own hardware, without sending anything to the cloud. I have set this up in a medical practice.",
     },
     {
-      title: "Your systems run on AWS, Google Cloud or SAP BTP.",
-      text: "I connect AI to what you already have. The model can come from Amazon Bedrock or SAP's generative AI hub, for example, and it reaches your data through APIs and MCP.",
-    },
-    {
-      title: "One assistant can't do the whole job.",
-      text: "An agent swarm splits it up: one agent reads, one checks, one writes. I design these multi-agent systems, with limits on what each agent may do and a log of what it did.",
-    },
-    {
-      title: "You want to know how an attacker would get in.",
-      text: "I test systems and AI assistants with local models, including abliterated ones, whose built-in refusals have been removed. Only with your written permission.",
+      title: "The AI has to fit the systems you have.",
+      text: "That can be your ERP, SAP, or whatever you run on AWS or Google Cloud. I advise you on the connection and on what the AI may see and change.",
     },
   ],
   offerTitle: "Start with two hours. 240 euros flat, plus VAT.",
   offerParts: [
-    { title: "You bring", text: "One process, one idea or one vendor's offer." },
-    { title: "We go through it", text: "You show me how the work gets done today. I ask the awkward questions." },
-    { title: "You leave with", text: "A clear view on whether AI is worth pursuing there, and what I would do first. Within two days you also get it in writing, on one page you can pass on." },
+    { title: "You bring", text: "The vendor's proposal and a few real examples of the work. A process or an idea is fine too." },
+    { title: "We go through it", text: "You show me how the work gets done today. I ask what a mistake costs and who would notice it." },
+    { title: "You leave with", text: "A clear recommendation: sign, renegotiate, test smaller or leave it. Within two days you also get it in writing, on one page you can pass on." },
     { title: "Where we meet", text: "By video, or at your office if you are in the Gütersloh area." },
     { title: "Your data", text: "I sign a confidentiality agreement first. Anonymised examples are enough." },
-    { title: "What comes after", text: "Nothing, if you don't want it to. A typical first project costs 1,500 euros plus VAT, including the analysis and, if you need it, setting up the hardware. The hardware itself is extra. You get a fixed price before I start." },
+    { title: "What comes after", text: "Nothing, if you don't want it to. If you want me to stay involved, you get a fixed price after the analysis and before I start." },
   ],
   offerCta: "Ask for a date",
   offerShort: "Two hours, 240 euros flat, plus VAT",
-  offerSubject: "Two-hour AI analysis",
+  offerSubject: "Check my AI proposal",
   workTitle: "Selected work",
   work: [
     {
@@ -215,13 +208,13 @@ const en: HomeContent = {
 };
 
 const de: HomeContent = {
-  metaTitle: "Simon Pamies | KI-Integration und Cloud-Architektur",
+  metaTitle: "KI-Beratung in Gütersloh: Angebot prüfen lassen | Simon Pamies",
   metaDescription:
-    "Ich bringe KI in die Systeme, mit denen Ihr Unternehmen arbeitet. Über 20 Jahre Erfahrung mit Software, von SAP über vernetzte Geräte bis zu maschinellem Lernen.",
+    "Ich prüfe Ihr KI-Angebot, bevor Sie unterschreiben: zwei Stunden, 240 Euro pauschal zzgl. MwSt., das Ergebnis schriftlich auf einer Seite.",
   ogImagePath: "/images/og-de.png",
-  ogImageAlt: "Simon Pamies: Ich bringe KI in die Systeme, mit denen Ihr Unternehmen arbeitet.",
-  headline: "Nach zwei Stunden wissen Sie, ob sich KI für Ihre Aufgabe lohnt.",
-  clients: "Simon Pamies, Cloud-Architekt. Über 20 Jahre Software, Hardware und Daten.",
+  ogImageAlt: "Simon Pamies: Ich prüfe Ihr KI-Angebot, bevor Sie unterschreiben.",
+  headline: "Ich prüfe Ihr KI-Angebot, bevor Sie unterschreiben.",
+  clients: "Simon Pamies, KI-Berater und Cloud-Architekt. Über 20 Jahre Software, Hardware und Daten.",
   referencesTitle: "Unternehmen, für die ich arbeite oder gearbeitet habe",
   references: [
     { name: "Mercedes-Benz", href: MERCEDES_DE },
@@ -234,6 +227,12 @@ const de: HomeContent = {
   proofColumns: ["Was hereinkommt", "Was die KI macht", "Was ein Mensch entscheidet"],
   noAi: "Ohne KI gelöst",
   proof: [
+    {
+      title: "Support-Tickets",
+      label: "Angebot geprüft",
+      input: "Ein Formular mit einem einzigen Textfeld und ein Angebot für ein Sprachmodell, das die Tickets sortiert",
+      ai: "Ich habe die Tickets gelesen. Drei Felder und eine Auswahlliste später landeten deutlich weniger beim falschen Team.",
+    },
     {
       title: "Eine Arztpraxis",
       label: "Im Einsatz",
@@ -260,59 +259,45 @@ const de: HomeContent = {
       person: "Bestätigt oder korrigiert sie",
       note: "Feste Regeln sind an diesen E-Mails gescheitert. Das Muster passt auch auf Bestellungen, die als PDF kommen.",
     },
-    {
-      title: "Support-Tickets",
-      label: "Angebot geprüft",
-      input: "Ein Formular mit einem einzigen Textfeld und ein Angebot für ein Sprachmodell, das die Tickets sortiert",
-      ai: "Ich habe die Tickets gelesen. Drei Felder und eine Auswahlliste später landeten deutlich weniger beim falschen Team.",
-    },
   ],
   intro:
-    "Bringen Sie einen Ablauf mit, eine Idee oder das Angebot eines Anbieters. Ich sehe mir an, wie heute gearbeitet wird, und sage Ihnen, womit ich anfangen würde. Auch wenn darin keine KI vorkommt.",
+    "Für Betriebe mit einem ERP und niemandem, der in der IT gerade Zeit hat. Nach zwei Stunden wissen Sie, ob die KI ihr Geld wert ist und womit ich anfangen würde. Auch wenn darin keine KI vorkommt. Noch kein Angebot? Dann bringen Sie einen Ablauf oder eine Idee mit.",
   approachTitle: "Wie ich an KI herangehe",
   approach: [
-    "Das geht im Konzern mit Hunderten Anwendungen genauso wie im Betrieb mit einem ERP und niemandem, der in der IT gerade Zeit hat. Der erste Schritt ist klein genug, um ihn auszuprobieren, zu messen und wieder zu beenden, wenn er sich nicht rechnet.",
+    "Das geht im Konzern mit Hunderten Anwendungen genauso wie im Betrieb mit einem einzigen ERP. Der erste Schritt ist klein genug, um ihn auszuprobieren, zu messen und wieder zu beenden, wenn er sich nicht rechnet.",
     "Finanzen, Schifffahrt, Wäscherei, Tennis, Autos: Die Branchen haben wenig gemeinsam, und die Fragen kommen immer wieder. Welches System hat recht? Wer darf entscheiden? Was kostet ein Fehler? Ich suche die einfachste Lösung, die darauf eine Antwort gibt. Die Zeit, die Ihre Leute mit dem Prüfen der Ergebnisse verbringen, rechne ich zum Preis dazu.",
   ],
   helpTitle: "Wobei ich helfe",
   help: [
     {
-      title: "Sie wollen Geld für KI ausgeben.",
-      text: "Ich lese das Angebot, sehe mir Ihre echten Daten an und vergleiche beides mit einfacheren Wegen zum selben Ergebnis. Dann legen wir einen Test fest, der zeigt, ob sich die Investition lohnt.",
+      title: "Ein Anbieter will Ihnen KI verkaufen.",
+      text: "Ich lese das Angebot, sehe mir Ihre echten Daten an und vergleiche beides mit einfacheren Wegen zum selben Ergebnis. Dann legen wir einen Test fest, den der Anbieter bestehen muss, bevor Sie den vollen Preis zahlen.",
     },
     {
       title: "Ihr KI-Pilot muss mit echten Geschäftsdaten zurechtkommen.",
-      text: "Wenn Ihr Assistent den Preis vom letzten Jahr nennt, will ich wissen, welche Preisliste er gefunden hat. Ich lege fest, woher er seine Informationen bekommt (RAG) und wann ein Mensch zustimmen muss.",
+      text: "Wenn Ihr Assistent den Preis vom letzten Jahr nennt, will ich wissen, welche Preisliste er gefunden hat. Ich lege fest, woher er seine Informationen bekommt und wann ein Mensch zustimmen muss.",
     },
     {
       title: "Ihre Daten müssen im Haus bleiben.",
-      text: "Dann zieht die KI zu Ihnen. Lokale KI heißt: Open-Weight-Modelle wie Qwen oder Mistral laufen auf Ihrer eigenen Hardware. In einer Arztpraxis habe ich das so eingerichtet.",
+      text: "Dann zieht die KI zu Ihnen. Sie kann auf Ihrer eigenen Hardware laufen, ohne etwas in die Cloud zu schicken. In einer Arztpraxis habe ich das so eingerichtet.",
     },
     {
-      title: "Ihre Systeme laufen auf AWS, Google Cloud oder SAP BTP.",
-      text: "Ich binde KI an das an, was Sie schon haben. Das Modell kann zum Beispiel aus Amazon Bedrock oder dem Generative AI Hub von SAP kommen, an Ihre Daten gelangt es über APIs und MCP.",
-    },
-    {
-      title: "Ein Assistent allein schafft die Aufgabe nicht.",
-      text: "Ein Agentenschwarm teilt sie auf: Ein Agent liest, einer prüft, einer schreibt. Ich entwerfe solche Multi-Agenten-Systeme und lege fest, was jeder Agent darf und was protokolliert wird.",
-    },
-    {
-      title: "Sie wollen wissen, wie ein Angreifer hineinkäme.",
-      text: "Ich teste Systeme und KI-Assistenten mit lokalen Modellen, auch mit abliterierten, denen die eingebauten Verweigerungen entfernt wurden. Nur mit Ihrer schriftlichen Erlaubnis.",
+      title: "Die KI muss zu Ihren Systemen passen.",
+      text: "Das kann Ihr ERP sein, SAP oder das, was Sie bei AWS oder Google Cloud betreiben. Ich berate Sie bei der Anbindung und dabei, was die KI sehen und ändern darf.",
     },
   ],
   offerTitle: "Fangen Sie mit zwei Stunden an. 240 Euro pauschal, zzgl. MwSt.",
   offerParts: [
-    { title: "Sie bringen mit", text: "Einen Ablauf, eine Idee oder das Angebot eines Anbieters." },
-    { title: "Wir gehen es durch", text: "Sie zeigen mir, wie heute gearbeitet wird. Ich stelle die unbequemen Fragen." },
-    { title: "Sie nehmen mit", text: "Eine klare Einschätzung, ob sich KI dort lohnt, und womit ich anfangen würde. Innerhalb von zwei Tagen bekommen Sie das auch schriftlich, auf einer Seite zum Weitergeben." },
+    { title: "Sie bringen mit", text: "Das Angebot des Anbieters und ein paar echte Beispiele aus dem Alltag. Ein Ablauf oder eine Idee geht auch." },
+    { title: "Wir gehen es durch", text: "Sie zeigen mir, wie heute gearbeitet wird. Ich frage, was ein Fehler kostet und wer ihn bemerken würde." },
+    { title: "Sie nehmen mit", text: "Eine klare Empfehlung: unterschreiben, nachverhandeln, kleiner testen oder lassen. Innerhalb von zwei Tagen bekommen Sie sie auch schriftlich, auf einer Seite zum Weitergeben." },
     { title: "Wo wir uns treffen", text: "Per Video, im Raum Gütersloh auch bei Ihnen vor Ort." },
     { title: "Ihre Daten", text: "Ich unterschreibe vorher eine Vertraulichkeitsvereinbarung. Anonymisierte Beispiele genügen." },
-    { title: "Wie es weitergeht", text: "Gar nicht, wenn Sie nicht wollen. Ein typisches erstes Projekt kostet 1.500 Euro zzgl. MwSt., einschließlich Analyse und, falls nötig, Einrichtung der Hardware. Die Hardware selbst kommt dazu. Den Festpreis kennen Sie, bevor ich anfange." },
+    { title: "Wie es weitergeht", text: "Gar nicht, wenn Sie nicht wollen. Soll ich weiter dabeibleiben, bekommen Sie nach der Analyse einen Festpreis, bevor ich anfange." },
   ],
   offerCta: "Termin anfragen",
   offerShort: "Zwei Stunden, 240 Euro pauschal, zzgl. MwSt.",
-  offerSubject: "KI-Analyse, zwei Stunden",
+  offerSubject: "KI-Angebot prüfen",
   workTitle: "Ausgewählte Projekte",
   workNote: "Der Bericht zu Mercedes-Benz ist auf Deutsch, die übrigen sind auf Englisch.",
   work: [
@@ -353,6 +338,11 @@ const de: HomeContent = {
   ],
   writingTitle: "Texte",
   writing: [
+    {
+      href: OFFER_CHECK_DE,
+      title: "KI-Angebot auf dem Tisch: Was ich prüfe, bevor Sie unterschreiben",
+      text: "Sechs Punkte und die Geschichte von den Support-Tickets.",
+    },
     {
       href: VECTOR,
       title: "Warum KI-Assistenten Dokumente übersehen, die nachweislich da sind",

@@ -34,7 +34,11 @@ const { content, frontmatter } = await readOne({
   frontmatterSchema: blog,
 });
 
-const alternates = { en: `/blog/${slug}/`, de: `/de/blog/${slug}/` };
+// an article can exist in German only: then there is no English page to link to
+const englishPosts = await readAll({ directory: "blog", frontmatterSchema: blog });
+const alternates = englishPosts.some((post) => post.slug === slug)
+  ? { en: `/blog/${slug}/`, de: `/de/blog/${slug}/` }
+  : undefined;
 
 const ogImageAbsoluteUrl =
   frontmatter.external !== true && frontmatter.ogImagePath
