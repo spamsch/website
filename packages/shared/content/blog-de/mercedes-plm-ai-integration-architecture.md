@@ -32,6 +32,6 @@ In einer Demo macht nichts davon Eindruck. Es entscheidet aber, ob die Demo den 
 
 ## Was ich mitbringe
 
-Den größten Teil meines Berufslebens habe ich dort verbracht, wo eine neue Plattform auf Systeme trifft, die niemand abschalten kann: [SAP-Landschaften](/blog/sap-clean-core-reality-check), [eine Tennistour, die jeden Montag ihre Rangliste braucht](/blog/wta-baseline-modernization), [Schiffs-E-Mails, an denen jeder Parser verzweifelt](/blog/shell-eta-exchange) (alle drei Texte auf Englisch). Die Größenordnung bei Mercedes-Benz ist eine andere. Die Fragen kenne ich.
+Den größten Teil meines Berufslebens habe ich dort verbracht, wo eine neue Plattform auf Systeme trifft, die niemand abschalten kann: [SAP-Landschaften](/de/blog/sap-clean-core-reality-check), [eine Tennistour, die jeden Montag ihre Rangliste braucht](/de/blog/wta-baseline-modernization), [Schiffs-E-Mails, an denen jeder Parser verzweifelt](/de/blog/shell-eta-exchange). Die Größenordnung bei Mercedes-Benz ist eine andere. Die Fragen kenne ich.
 
 Das Programm läuft noch. Dieser Text beschreibt deshalb die Arbeit und keine Ergebnisse. Die Zahlen oben sind veröffentlichte Erwartungen von Mercedes-Benz, die Ansichten zur Integration sind meine.

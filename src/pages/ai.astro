@@ -1,11 +1,15 @@
 ---
 import PageMeta from "../components/PageMeta.astro";
 import PageLayout from "../layouts/PageLayout.astro";
+import LanguageRedirect from "../components/LanguageRedirect.astro";
 import { SITE_TITLE } from "../config";
+
+const alternates = { en: "/ai/", de: "/de/ai/" };
 ---
 
-<PageLayout>
-  <PageMeta title={`How I use AI on this site | ${SITE_TITLE}`} slot="meta" />
+<PageLayout alternates={alternates}>
+  <LanguageRedirect germanPath={alternates.de} slot="meta" />
+  <PageMeta title={`How I use AI on this site | ${SITE_TITLE}`} alternates={alternates} slot="meta" />
   <Fragment slot="main">
     <section class="mb-8">
       <h1 class="font-extrabold text-4xl md:text-5xl tracking-tight pt-4 pb-8 overflow-hidden">

@@ -1,7 +1,9 @@
 ---
+import { readAll } from "@local/shared/markdoc/read";
+import { blog } from "@local/shared/markdoc/frontmatter.schema";
 import { home } from "../i18n/home";
 import type { Lang } from "../i18n/home";
-import Examples from "./Examples.astro";
+import Outcomes from "./Outcomes.astro";
 import OfferCard from "./OfferCard.astro";
 
 export interface Props {
@@ -10,8 +12,22 @@ export interface Props {
 
 const { lang = "en" } = Astro.props;
 const t = home[lang];
+const isGerman = lang === "de";
 const EMAIL = "simon@pamies.de";
 const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
+
+// the blog section shows the newest posts that are not project reports, in the page's language
+const blogBase = isGerman ? "/de/blog" : "/blog";
+const posts = (await readAll({ directory: isGerman ? "blog-de" : "blog", frontmatterSchema: blog }))
+  .filter(({ frontmatter }) => frontmatter.draft !== true && !frontmatter.external)
+  .filter(({ frontmatter }) => !frontmatter.tags.includes("project"))
+  .sort(
+    (a, b) =>
+      b.frontmatter.date.valueOf() - a.frontmatter.date.valueOf() || a.frontmatter.order - b.frontmatter.order
+  )
+  .slice(0, 3);
+const formatDate = (date: Date) =>
+  date.toLocaleDateString(isGerman ? "de-DE" : "en-us", { year: "numeric", month: "short", day: "numeric" });
 ---
 
 <section class="mb-8 space-y-16">
@@ -40,11 +56,28 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
   <OfferCard t={t} />
 
   <div>
+    <h2 class="text-2xl font-bold mb-8 text-text-heading">{t.outcomesTitle}</h2>
+    <Outcomes t={t} />
+  </div>
+
+  <div>
     <div class="mb-8 rounded-lg p-6 md:p-10" style="background-color: rgb(var(--color-primary-main) / 0.08)">
       <h2 class="mb-3 text-sm font-bold uppercase tracking-widest text-primary-main">{t.whyTitle}</h2>
       <p class="max-w-3xl text-2xl font-bold leading-snug text-text-heading md:text-3xl md:leading-snug" style="text-wrap: balance">
         {t.why}
       </p>
+      <ul class="unset mt-6 max-w-3xl space-y-2 [&>li]:p-0">
+        {
+          t.skills.map(({ title, text }) => (
+            <li class="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-2">
+              <span class="mt-[0.6em] h-2 w-2 rounded-full bg-primary-main" />
+              <span>
+                <strong class="text-text-heading">{title}.</strong> {text}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
       <h3 class="mb-3 mt-8 text-sm font-normal text-text-muted">{t.referencesTitle}</h3>
       <ul class="unset flex flex-wrap gap-x-10 gap-y-3 [&>li]:p-0">
         {
@@ -65,59 +98,56 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.offerSubject)}`;
   <details>
     <summary class="cursor-pointer text-2xl font-bold text-text-heading">{t.moreTitle}</summary>
     <div class="mt-10 space-y-16">
-  <div>
-    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.proofTitle}</h2>
-    <Examples t={t} />
-  </div>
+      <div id="projects" class="scroll-mt-6">
+        <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.workTitle}</h2>
+        <div class="grid gap-8 md:grid-cols-2">
+          {
+            t.work.map(({ href, title, label, text }) => (
+              <article>
+                <h3 class="text-xl font-semibold mb-1">
+                  {href ? <a href={href}>{title}</a> : title}
+                </h3>
+                {label && <p class="text-sm text-text-muted">{label}</p>}
+                <p class="mt-2">{text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
 
+      <div id="blog" class="scroll-mt-6">
+        <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.blogTitle}</h2>
+        <div class="space-y-8">
+          {
+            posts.map(({ slug, frontmatter }) => (
+              <article class="max-w-3xl">
+                <p class="text-sm text-text-muted">
+                  <time datetime={frontmatter.date.toISOString()}>{formatDate(frontmatter.date)}</time>
+                </p>
+                <h3 class="text-xl font-semibold">
+                  <a href={`${blogBase}/${slug}`}>{frontmatter.title}</a>
+                </h3>
+                {!frontmatter.external && frontmatter.description && <p class="mt-2">{frontmatter.description}</p>}
+              </article>
+            ))
+          }
+        </div>
+        <p class="mt-8 font-semibold"><a href={blogBase}>{t.blogAll}</a></p>
+      </div>
 
-  <div id="projects" class="scroll-mt-6">
-    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.workTitle}</h2>
-    {t.workNote && <p class="-mt-4 mb-6 text-sm text-text-muted">{t.workNote}</p>}
-    <div class="grid gap-8 md:grid-cols-2">
-      {
-        t.work.map(({ href, title, label, text }) => (
-          <article>
-            <h3 class="text-xl font-semibold mb-1">
-              {href ? <a href={href}>{title}</a> : title}
-            </h3>
-            {label && <p class="text-sm text-text-muted">{label}</p>}
-            <p class="mt-2">{text}</p>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-
-  <div>
-    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.writingTitle}</h2>
-    <div class="grid md:grid-cols-2 gap-8">
-      {
-        t.writing.map(({ href, title, text }) => (
-          <article>
-            <h3 class="font-semibold">
-              <a href={href}>{title}</a>
-            </h3>
-            <p class="mt-2">{text}</p>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-
-  <div>
-    <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.helpTitle}</h2>
-    <div class="grid gap-8 md:grid-cols-2">
-      {
-        t.help.map(({ title, text }) => (
-          <div>
-            <h3 class="font-bold leading-snug text-text-heading">{title}</h3>
-            <p class="mt-2">{text}</p>
-          </div>
-        ))
-      }
-    </div>
-  </div>
+      <div>
+        <h2 class="text-2xl font-bold mb-6 text-text-heading">{t.helpTitle}</h2>
+        <div class="grid gap-8 md:grid-cols-2">
+          {
+            t.help.map(({ title, text }) => (
+              <div>
+                <h3 class="font-bold leading-snug text-text-heading">{title}</h3>
+                <p class="mt-2">{text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </details>
 

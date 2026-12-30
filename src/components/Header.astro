@@ -27,7 +27,7 @@ const home = isGerman ? "/de" : "/";
       <ul class="unset flex flex-wrap gap-x-5 gap-y-1 py-3 [&>li]:p-0">
         <li><HeaderLink href={home} class="font-bold">Simon Pamies</HeaderLink></li>
         <li><HeaderLink href={isGerman ? "/de/#offer" : "/#offer"}>{isGerman ? "Angebot" : "Offer"}</HeaderLink></li>
-        <li><HeaderLink href="/blog">{isGerman ? "Projekte & Texte" : "Work & writing"}</HeaderLink></li>
+        <li><HeaderLink href={isGerman ? "/de/blog" : "/blog"}>{isGerman ? "Projekte & Blog" : "Work & blog"}</HeaderLink></li>
       </ul>
     </section>
   </nav>

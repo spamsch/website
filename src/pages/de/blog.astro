@@ -1,0 +1,13 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import PageMeta from "../../components/PageMeta.astro";
+import BlogIndex from "../../components/BlogIndex.astro";
+import { SITE_TITLE } from "../../config";
+
+const alternates = { en: "/blog/", de: "/de/blog/" };
+---
+
+<PageLayout lang="de" alternates={alternates}>
+  <PageMeta title={`Blog | ${SITE_TITLE}`} alternates={alternates} slot="meta" />
+  <BlogIndex lang="de" slot="main" />
+</PageLayout>

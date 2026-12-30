@@ -1,0 +1,69 @@
+---
+import PageMeta from "../../components/PageMeta.astro";
+import PageLayout from "../../layouts/PageLayout.astro";
+import { SITE_TITLE } from "../../config";
+
+const alternates = { en: "/ai/", de: "/de/ai/" };
+---
+
+<PageLayout lang="de" alternates={alternates}>
+  <PageMeta title={`Wie ich KI auf dieser Seite nutze | ${SITE_TITLE}`} alternates={alternates} slot="meta" />
+  <Fragment slot="main">
+    <section class="mb-8">
+      <h1 class="font-extrabold text-4xl md:text-5xl tracking-tight pt-4 pb-8 overflow-hidden">
+        <span class="bg-gradient-to-br from-[#fb923c] via-[#f97316] to-[#ea580c] dark:from-primary-main dark:via-primary-main dark:to-primary-main bg-clip-text text-transparent">
+          Wie ich KI auf dieser Seite nutze
+        </span>
+      </h1>
+
+      <div class="space-y-6 prose max-w-none prose-sleek">
+        <p>
+          Diese Seite beschreibt, wie ich künstliche Intelligenz auf dieser Website und in meiner Arbeit einsetze.
+        </p>
+
+        <div>
+          <h2 class="text-xl font-semibold mb-3 text-text-bold">Wer die Texte schreibt</h2>
+          <p>
+            Ich wähle die Themen, die Positionen sind meine, und ich stehe für jeden Satz hier ein.
+            Ich tippe nicht jeden Satz selbst. Claude und Gemini haben auf der ganzen Seite an den Formulierungen mitgearbeitet.
+          </p>
+          <p>
+            An manchen Stellen hat KI mehr getan. Claude hat die Artikel über Mercedes-Benz PLM.AI und über das Prüfen von KI-Angeboten entworfen,
+            die Schlussabschnitte über KI in acht der Projektberichte, den Text der Startseite und die deutschen Übersetzungen,
+            alles nach meinen Notizen, Anweisungen und früheren Artikeln.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold mb-3 text-text-bold">Wie ich KI-Werkzeuge einsetze</h2>
+          <p>
+            KI-Werkzeuge gehören zu meinem Arbeitsablauf. Im Einzelnen:
+          </p>
+          <ul>
+            <li><strong>Schreiben:</strong> Sprachmodelle helfen mir bei Grammatik, Formulierung und Aufbau, und manche Texte beginnen als KI-Entwurf. Die oben genannten gehören dazu.</li>
+            <li><strong>Code:</strong> Ich nutze KI-gestützte Programmierwerkzeuge für Aufgaben wie Refactoring, Boilerplate und Erkundung. Jeder Code wird geprüft und verstanden, bevor er ausgeliefert wird.</li>
+            <li><strong>Recherche:</strong> Ich nutze KI-Werkzeuge, um Quellen zu suchen, zusammenzufassen und miteinander abzugleichen. Behauptungen prüfe ich, bevor ich sie veröffentliche.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold mb-3 text-text-bold">Was ich nicht tue</h2>
+          <ul>
+            <li>Ich veröffentliche keinen KI-Entwurf, bevor ich ihn gelesen und korrigiert habe und mit ihm einverstanden bin.</li>
+            <li>Ich nutze KI nicht, um Zitate, Daten oder Quellen zu erfinden.</li>
+            <li>Ich nutze KI nicht, um Meinungen zu erzeugen, die ich nicht vertrete.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-semibold mb-3 text-text-bold">Meine Haltung</h2>
+          <p>
+            KI ist ein Werkzeug. Wie bei jedem Werkzeug hängt ihr Wert davon ab, wie man sie einsetzt. Ich halte es für richtig, den Einsatz von KI offenzulegen,
+            an jedem Entscheidungspunkt einen Menschen hinsehen zu lassen und daran festzuhalten, dass verantwortlich ist, wer veröffentlicht,
+            gleich welche Werkzeuge dabei geholfen haben.
+          </p>
+        </div>
+      </div>
+    </section>
+  </Fragment>
+</PageLayout>
