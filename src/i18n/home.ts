@@ -51,7 +51,7 @@ const en: HomeContent = {
   ogImageAlt: "Simon Pamies: I check your AI project. If it holds up, I stay until it runs.",
   headline: "I check your AI project. If it holds up, I stay until it runs.",
   clients: "Simon Pamies, AI advisor and cloud architect. 20+ years in software, hardware and data.",
-  intro: "Before you spend money on AI, I want to know what work the AI is supposed to take off your hands. If the project is already under way, I look at who is doing that work today. I have seen enough of these projects to tell you whether it will work out that way.",
+  intro: "You are about to spend money on AI and cannot tell whether it will take any work off your hands. Or the project is already running, and the work still lands on the same people as before. I have seen many of these projects and can tell you whether yours will work out.",
   offerTitle: "The offer",
   claim: "The question is always where AI takes work off your hands, and where it does not.",
   offerSteps: [
@@ -181,7 +181,7 @@ const de: HomeContent = {
   ogImageAlt: "Simon Pamies: Ich prüfe Ihr KI-Projekt. Wenn es trägt, bleibe ich, bis es läuft.",
   headline: "Ich prüfe Ihr KI-Projekt. Wenn es trägt, bleibe ich, bis es läuft.",
   clients: "Simon Pamies, KI-Berater und Cloud-Architekt. Über 20 Jahre Software, Hardware und Daten.",
-  intro: "Bevor Sie Geld für KI ausgeben, will ich wissen, welche Arbeit Ihnen die KI abnehmen soll. Läuft das Projekt schon, schaue ich mir an, wer diese Arbeit heute macht. Ich habe genug solcher Projekte gesehen, um Ihnen zu sagen, ob das so aufgeht.",
+  intro: "Sie sollen Geld für KI ausgeben und können nicht einschätzen, ob sie Ihnen am Ende Arbeit abnimmt. Oder das Projekt läuft schon, und die Arbeit bleibt trotzdem an denselben Leuten hängen. Ich habe viele solcher Projekte gesehen und kann Ihnen sagen, ob Ihres aufgeht.",
   offerTitle: "Das Angebot",
   claim: "Die Frage ist immer, wo KI Ihnen Arbeit abnimmt und wo nicht.",
   offerSteps: [
