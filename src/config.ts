@@ -8,7 +8,7 @@ export const TWITTER_HANDLE = "@spamsch";
 export const MY_NAME = "Simon Pamies";
 export const OG_IMAGE_PATH = "/images/og.png";
 export const OG_IMAGE_ALT =
-  "Simon Pamies: I check your AI proposal before you sign.";
+  "Simon Pamies: I check your AI project. If it holds up, I stay until it runs.";
 
 // setup in astro.config.mjs
 const BASE_URL = new URL(import.meta.env.SITE);
